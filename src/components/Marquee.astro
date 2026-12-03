@@ -1,0 +1,17 @@
+---
+const { items = [], fondo = 'var(--n)', color = 'var(--p)', velocidad = 38, invertir = false } = Astro.props;
+const fila = [...items, ...items];
+---
+<div class="marquee" style={`background:${fondo};color:${color}`} aria-label={items.join(', ')}>
+  <div class="pista" style={`animation-duration:${velocidad}s;animation-direction:${invertir ? 'reverse' : 'normal'}`} aria-hidden="true">
+    {fila.map((t) => <span>{t}<i></i></span>)}
+  </div>
+</div>
+<style>
+  .marquee { overflow: hidden; border-block: var(--borde); padding-block: 14px; }
+  .pista { display: flex; width: max-content; animation: corre linear infinite; }
+  .pista span { font-family: var(--display); font-weight: 900; font-size: clamp(24px, 3vw, 40px); letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap; }
+  .pista i { width: .5em; height: .5em; border-radius: 50%; background: currentColor; display: inline-block; opacity: .9; }
+  .marquee:hover .pista { animation-play-state: paused; }
+  @keyframes corre { to { transform: translateX(-50%); } }
+</style>

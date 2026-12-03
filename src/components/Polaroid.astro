@@ -1,0 +1,42 @@
+---
+// Polaroid: llega en semitono y se "enfoca" a color al entrar en pantalla o al pasar el mouse.
+import Foto from './Foto.astro';
+const { foto, alt, titulo, tipo, cliente = '', giro = '0deg', retraso = 0, n = 1 } = Astro.props;
+const lentes = ['f/04', 'f/5.6', 'f/08', 'f/11'];
+---
+<figure class="pol" style={`--giro:${giro};--ret:${retraso}ms`} data-pol>
+  <div class="pol__marco">
+    <Foto nombre={`${foto}-pap`} alt="" width={700} class="pol__ht" aria-hidden="true" />
+    <Foto nombre={foto} alt={alt} width={700} class="pol__real" />
+  </div>
+  <figcaption class="ficha">
+    <span class="num">{String(n).padStart(3, '0')}</span>
+    <dl>
+      <div><dt>Pieza</dt><dd>{titulo}</dd></div>
+      <div><dt>Uso</dt><dd>{tipo}</dd></div>
+      {cliente && <div><dt>Cliente</dt><dd>{cliente}</dd></div>}
+      <div><dt>Lente</dt><dd>{lentes[n % 4]}</dd></div>
+    </dl>
+  </figcaption>
+</figure>
+<style>
+  .pol { margin: 0; background: var(--p); border: var(--borde); padding: 12px; transform: rotate(var(--giro)) translateY(40px) scale(.94); opacity: 0;
+    transition: transform .7s cubic-bezier(.3,1.4,.5,1) var(--ret), opacity .5s ease var(--ret), box-shadow .2s; }
+  .pol.dentro { transform: rotate(var(--giro)); opacity: 1; }
+  .pol.dentro:hover { transform: rotate(0deg) scale(1.03); box-shadow: 8px 8px 0 var(--n); z-index: 2; }
+  .pol__marco { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--p); }
+  .pol__marco :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pol__marco :global(.pol__real) { clip-path: circle(0% at 50% 50%); transition: clip-path 1.1s cubic-bezier(.6,0,.2,1) calc(var(--ret) + 450ms); }
+  .pol.dentro :global(.pol__real) { clip-path: circle(75% at 50% 50%); }
+  .ficha { display: flex; gap: 12px; align-items: flex-start; padding-top: 12px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .num { background: var(--n); color: var(--p); padding: 3px 6px; }
+  .ficha dl { margin: 0; flex: 1; display: grid; gap: 2px; }
+  .ficha dl div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #8A877F; padding-bottom: 2px; }
+  .ficha dt { color: #6E6C66; }
+  .ficha dd { margin: 0; text-align: right; }
+  @media (prefers-reduced-motion: reduce) { .pol { opacity: 1; transform: rotate(var(--giro)); } .pol__marco :global(.pol__real) { clip-path: none; } }
+</style>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('dentro'); io.unobserve(e.target); } }), { threshold: .25 });
+  document.querySelectorAll('[data-pol]').forEach((el) => io.observe(el));
+</script>

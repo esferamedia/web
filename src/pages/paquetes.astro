@@ -2,41 +2,67 @@
 import Base from '../layouts/Base.astro';
 import paquetes from '../data/paquetes.json';
 import extras from '../data/extras.json';
+import servicios from '../data/servicios.json';
 import sitio from '../data/sitio.json';
+const wa = (n) => `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(`Hola, me interesa el paquete ${n}.`)}`;
+const planes = [...servicios.planes, { ...servicios.suelta, id: 'campana', destacado: false }];
 ---
-<Base titulo="Paquetes" descripcion="Precios 2027 de foto de producto, menús, tiendas en línea y contenido mensual. Precio cerrado en MXN.">
-  <section class="contenedor seccion" style="padding-top:32px">
+<Base titulo="Paquetes" descripcion="Precios 2027: foto de producto, menús, tiendas en línea, redes y anuncios para negocios de servicios. Precio cerrado en MXN.">
+  <section class="contenedor seccion" style="padding-top:24px">
     <p class="mono" style="margin:0 0 12px">Precios 2027 · MXN</p>
     <h1 class="display h1" style="font-size:clamp(56px,9vw,120px)">Paquetes</h1>
-    <p class="lead" style="margin-top:24px">Precio cerrado y entrega clara. Empieza con una prueba y crece cuando veas resultados.</p>
+    <p class="lead" style="margin-top:24px">Precio cerrado y entrega clara. Elige según lo que vendes.</p>
+    <nav class="saltos" aria-label="Secciones">
+      <a class="boton" href="#productos">Vendo productos</a>
+      <a class="boton" href="#servicios">Ofrezco un servicio</a>
+    </nav>
   </section>
 
-  <section class="amarillo">
-    <div class="contenedor seccion rejilla">
-      {paquetes.map((p) => (
-        <article class:list={['tarjeta', { 'tarjeta--n': p.destacado }]} id={p.id}>
-          <p class="mono etq">{p.etiqueta}</p>
-          <h2 class="display h3">{p.nombre}</h2>
-          <p class="precio" style={p.destacado ? 'color:var(--cy)' : ''}>{p.precio}</p>
-          <ul>{p.incluye.map((x) => <li>{x}</li>)}</ul>
-          <a class:list={['boton', { 'boton--m': p.destacado }]} style="margin-top:auto"
-             href={`https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(`Hola, me interesa el paquete ${p.nombre}.`)}`}>Lo quiero</a>
-        </article>
-      ))}
+  <section class="amarillo" id="productos">
+    <div class="contenedor seccion">
+      <h2 class="display h2">Para productos</h2>
+      <p style="margin:8px 0 32px">Tiendas en línea, catálogos, menús y marcas que venden por WhatsApp.</p>
+      <div class="rejilla">
+        {paquetes.map((p) => (
+          <article class:list={['tarjeta', { 'tarjeta--n': p.destacado }]} id={p.id}>
+            <p class="mono etq">{p.etiqueta}</p>
+            <h3 class="display h3">{p.nombre}</h3>
+            <p class="precio" style={p.destacado ? 'color:var(--cy)' : ''}>{p.precio}</p>
+            <ul>{p.incluye.map((x) => <li>{x}</li>)}</ul>
+            <a class:list={['boton', { 'boton--m': p.destacado }]} style="margin-top:auto" href={wa(p.nombre)}>Lo quiero</a>
+          </article>
+        ))}
+      </div>
+      <div class="tabla">
+        {extras.map((e) => (
+          <div class="fila"><span class="display nombre">{e.nombre}</span><span class="nota">{e.nota}</span><span class="display monto">{e.precio}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="oscuro" id="servicios">
+    <div class="contenedor seccion">
+      <h2 class="display h2">Para servicios</h2>
+      <p style="margin:8px 0 32px;color:var(--gris)">{servicios.intro}</p>
+      <div class="rejilla">
+        {planes.map((p) => (
+          <article class:list={['tarjeta', 'oscura', { 'tarjeta--cy': p.destacado }]} id={p.id}>
+            <p class="mono etq">{p.id === 'campana' ? 'Solo anuncios' : 'Plan mensual'}</p>
+            <h3 class="display h3">{p.nombre}</h3>
+            <p class="precio">{p.precio}<span class="mono unidad"> {p.unidad}</span></p>
+            <p style="margin:0;font-weight:600">{p.lema}</p>
+            <ul>{p.incluye.map((x) => <li>{x}</li>)}</ul>
+            <p class="mono no">{p.no}</p>
+            <a class:list={['boton', { 'boton--m': p.destacado }]} style="margin-top:auto" href={wa(p.nombre)}>Lo quiero</a>
+          </article>
+        ))}
+      </div>
+      <p class="mono" style="margin:28px 0 0;color:var(--gris-2)">{servicios.condiciones}</p>
     </div>
   </section>
 
   <section class="contenedor seccion">
-    <h2 class="display h2" style="margin-bottom:24px">Más servicios</h2>
-    <div class="tabla">
-      {extras.map((e) => (
-        <div class="fila">
-          <span class="display nombre">{e.nombre}</span>
-          <span class="nota">{e.nota}</span>
-          <span class="display monto">{e.precio}</span>
-        </div>
-      ))}
-    </div>
     <div class="aviso">
       <p style="margin:0"><b>¿No sabes cuál te conviene?</b> Pide tu Diagnóstico Foco. Es gratis y te dice qué arreglar primero.</p>
       <a href={sitio.formulario} class="boton boton--n">Solicitar diagnóstico</a>
@@ -44,14 +70,22 @@ import sitio from '../data/sitio.json';
   </section>
 </Base>
 <style>
+  .saltos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .etq { margin: 0; font-size: 12px; color: var(--m); }
   .tarjeta--n .etq { color: var(--y); }
-  ul { margin: 6px 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
-  .tabla { border-top: var(--borde); }
+  .oscura { background: #161616; color: var(--p); border-color: var(--p); }
+  .oscura .etq { color: var(--cy); }
+  .oscura:hover { box-shadow: 6px 6px 0 var(--cy); }
+  .tarjeta--cy { background: var(--cy); color: var(--n); border-color: var(--cy); }
+  .tarjeta--cy .etq { color: var(--n); }
+  .unidad { font-size: 12px; opacity: .7; }
+  ul { margin: 6px 0 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .no { font-size: 11px; margin: 0 0 16px; opacity: .75; text-transform: none; letter-spacing: 0; }
+  .tabla { border-top: var(--borde); margin-top: 48px; }
   .fila { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--n); }
   .nombre { font-size: 26px; flex: 1 1 220px; letter-spacing: -.01em; }
   .nota { flex: 2 1 320px; }
   .monto { font-size: 26px; letter-spacing: -.01em; }
-  .aviso { margin-top: 40px; background: var(--p); border: var(--borde); border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .aviso { background: var(--p); border: var(--borde); border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
   .aviso p { flex: 1 1 360px; }
 </style>

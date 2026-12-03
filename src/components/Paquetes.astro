@@ -1,18 +1,81 @@
 ---
 import paquetes from '../data/paquetes.json';
+import servicios from '../data/servicios.json';
+import sitio from '../data/sitio.json';
+import Icono from './Icono.astro';
+const ico = { prueba: 'fidelidad', 'sesion-foco': 'sesion', menu: 'catalogo', 'tienda-lista': 'tienda', base: 'mensual', contenido: 'mensual', venta: 'mensual', campana: 'diagnostico' };
 const giros = ['-1.2deg', '0.8deg', '-0.6deg', '1deg'];
+const wa = (n) => `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(`Hola, me interesa el paquete ${n}.`)}`;
+const planes = [...servicios.planes, { ...servicios.suelta, id: 'campana', destacado: false }];
 ---
-<div class="rejilla">
-  {paquetes.map((p, i) => (
-    <article class:list={['tarjeta', { 'tarjeta--n': p.destacado }]} style={`transform:rotate(${giros[i % 4]})`}>
-      <p class="mono etiqueta">{p.etiqueta}</p>
-      <h3 class="display h3">{p.nombre}</h3>
-      <p class="precio" style={p.destacado ? 'color:var(--cy)' : ''}>{p.precio}</p>
-      <p style="margin:0">{p.corto}</p>
-    </article>
-  ))}
+<div class="tabs" data-tabs>
+  <div role="tablist" aria-label="Tipo de negocio" class="tabs__lista">
+    <button role="tab" id="t-prod" aria-controls="p-prod" aria-selected="true">Vendo productos</button>
+    <button role="tab" id="t-serv" aria-controls="p-serv" aria-selected="false" tabindex="-1">Ofrezco un servicio</button>
+  </div>
+
+  <div role="tabpanel" id="p-prod" aria-labelledby="t-prod" class="panel">
+    <p class="sub">Tiendas en línea, catálogos, menús y marcas que venden por WhatsApp.</p>
+    <div class="rejilla">
+      {paquetes.map((p, i) => (
+        <article class:list={['tarjeta', 'entra', { 'tarjeta--dest': p.destacado }]} style={`--giro:${giros[i % 4]};--i:${i}`}>
+          <div class="cab"><Icono nombre={ico[p.id]} size={44} /><p class="mono etq">{p.etiqueta}</p></div>
+          <h3 class="display h3">{p.nombre}</h3>
+          <p class="precio">{p.precio}</p>
+          <p style="margin:0">{p.corto}</p>
+          <a class="mas mono" href={wa(p.nombre)}>Lo quiero →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div role="tabpanel" id="p-serv" aria-labelledby="t-serv" class="panel" hidden>
+    <p class="sub">{servicios.intro}</p>
+    <div class="rejilla">
+      {planes.map((p, i) => (
+        <article class:list={['tarjeta', 'entra', { 'tarjeta--dest': p.destacado }]} style={`--giro:${giros[i % 4]};--i:${i}`}>
+          <div class="cab"><Icono nombre={ico[p.id]} size={44} /><p class="mono etq">{p.id === 'campana' ? 'Solo anuncios' : 'Plan mensual'}</p></div>
+          <h3 class="display h3">{p.nombre}</h3>
+          <p class="precio">{p.precio}<span class="mono unidad"> {p.unidad}</span></p>
+          <p style="margin:0">{p.lema}</p>
+          <a class="mas mono" href={wa(p.nombre)}>Lo quiero →</a>
+        </article>
+      ))}
+    </div>
+    <p class="mono cond">{servicios.condiciones}</p>
+  </div>
 </div>
 <style>
-  .etiqueta { margin: 0; font-size: 12px; color: var(--m); }
-  .tarjeta--n .etiqueta { color: var(--y); }
+  .tabs__lista { display: inline-grid; grid-template-columns: 1fr 1fr; color: var(--n); gap: 6px; padding: 6px; background: var(--p); border: var(--borde); border-radius: 999px; margin-bottom: 20px; flex-wrap: wrap; }
+  [role='tab'] { font: 600 clamp(14px, 3.6vw, 16px) var(--texto); white-space: nowrap; border: 0; border-radius: 999px; padding: 12px clamp(12px, 3vw, 20px); min-height: 48px; background: transparent; color: var(--n); cursor: pointer; transition: background .2s, color .2s; }
+  [role='tab'][aria-selected='true'] { background: var(--n); color: var(--p); }
+  .sub { margin: 0 0 36px; font-size: 19px; color: var(--gris); }
+  .etq { margin: 0; font-size: 12px; color: var(--m); }
+  .cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .tarjeta { color: var(--n); }
+  .tarjeta:hover { box-shadow: 6px 6px 0 var(--m) !important; }
+  .tarjeta--dest { border-color: var(--m); box-shadow: 0 0 0 3px var(--m); position: relative; }
+  .tarjeta--dest .precio { color: var(--m); }
+  .tarjeta--dest::after { content: 'Recomendado'; position: absolute; top: -14px; right: 16px; background: var(--m); color: var(--p); font: 600 11px var(--mono); text-transform: uppercase; padding: 5px 8px; transform: rotate(3deg); }
+  .unidad { font-size: 12px; letter-spacing: .04em; color: inherit; opacity: .7; }
+  .mas { margin-top: auto; padding-top: 14px; font-weight: 600; text-decoration: none; }
+  .cond { margin: 24px 0 0; font-size: 12px; color: var(--gris-2); }
+  .entra { transform: rotate(var(--giro)); animation: cae .6s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i) * 90ms); }
+  @keyframes cae { from { opacity: 0; transform: translateY(30px) rotate(calc(var(--giro) * -4)); } }
 </style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((t) => {
+    const tabs = [...t.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const elige = (b: HTMLButtonElement) => tabs.forEach((x) => {
+      const on = x === b; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      const p = t.querySelector<HTMLElement>('#' + x.getAttribute('aria-controls'))!;
+      p.hidden = !on;
+      if (on) p.querySelectorAll<HTMLElement>('.entra').forEach((c) => { c.style.animation = 'none'; c.offsetHeight; c.style.animation = ''; });
+    });
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => elige(b));
+      b.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); elige(n); } });
+    });
+    if (location.hash === '#servicios') elige(tabs[1]);
+  });
+</script>

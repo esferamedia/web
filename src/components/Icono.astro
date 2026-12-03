@@ -1,0 +1,21 @@
+---
+// Íconos Esfera: trazo proporcional a R, retícula de R/4.
+import { C, S2, LENS } from './geo';
+const { nombre, size = 48, class: clase = '' } = Astro.props;
+const sw = 0.12;
+const st = (d) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${sw}"/>`;
+const fl = (d) => `<path d="${d}" fill="currentColor" fill-rule="evenodd"/>`;
+const ln = (a, b, c2, d) => `<line x1="${a}" y1="${b}" x2="${c2}" y2="${d}" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round"/>`;
+const k = S2 * 0.82;
+const ICONOS = {
+  sesion: st(C(0, 0, S2)) + fl(LENS),
+  catalogo: st(C(0, 0, S2)) + fl(C(-0.5, -0.5, 0.32) + C(0.5, -0.5, 0.32) + C(-0.5, 0.5, 0.32) + C(0.5, 0.5, 0.32)),
+  tienda: st(C(0, 0, S2)) + st(C(1, 0, 1)),
+  mensual: st(C(0, 0, k)) + fl(C(0, -k, 0.3) + C(k * Math.cos(Math.PI / 6), k * Math.sin(Math.PI / 6), 0.3) + C(-k * Math.cos(Math.PI / 6), k * Math.sin(Math.PI / 6), 0.3)),
+  diagnostico: st(C(0, 0, S2 * 0.9)) + fl(C(0, 0, 0.5)) + ln(0, -1.7, 0, -1) + ln(0, 1, 0, 1.7) + ln(-1.7, 0, -1, 0) + ln(1, 0, 1.7, 0),
+  fidelidad: st(C(0, 0, S2)) + fl(`M0,-${S2}A${S2},${S2} 0 0,0 0,${S2}Z`),
+  entrega: `<g transform="translate(-0.45,0) scale(0.7)">${st(C(0, 0, S2)) + st(C(1.9, 0, 1)) + fl(C(0, 0, 0.5))}</g>`,
+  identidad: st(C(0, 0, S2)) + st(C(1, 0, 1)) + st(C(0, 0, 0.5)),
+};
+---
+<svg class={`icono ${clase}`} viewBox="-1.8 -1.8 3.6 3.6" width={size} height={size} aria-hidden="true" set:html={ICONOS[nombre] ?? ICONOS.sesion} />

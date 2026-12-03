@@ -1,14 +1,16 @@
 ---
 import sitio from '../data/sitio.json';
+import Logo from './Logo.astro';
 const ruta = Astro.url.pathname;
 const links = [
-  { href: '/paquetes', texto: 'Paquetes' },
-  { href: '/trabajo', texto: 'Trabajo' },
-  { href: '/estudio', texto: 'Estudio' },
+  { href: '/paquetes/', texto: 'Paquetes' },
+  { href: '/trabajo/', texto: 'Trabajo' },
+  { href: '/estudio/', texto: 'Estudio' },
 ];
 ---
+<div class="progreso" aria-hidden="true"><span data-progreso></span></div>
 <header class="contenedor cabecera">
-  <a href="/" class="logo" aria-label="Esfera, inicio"><img src="/wordmark-negro.svg" alt="Esfera" width="113" height="40"></a>
+  <a href="/" class="inicio" aria-label="Esfera, inicio"><Logo alto={30} /></a>
   <nav aria-label="Principal">
     {links.map((l) => (
       <a href={l.href} class="pastilla" aria-current={ruta.startsWith(l.href) ? 'page' : undefined}>{l.texto}</a>
@@ -16,12 +18,33 @@ const links = [
     <a href={sitio.formulario} class="pastilla pastilla--n">Diagnóstico gratis</a>
   </nav>
 </header>
+<a class="wa" href={`https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent('Hola Esfera, vi su página.')}`} aria-label="Escríbenos por WhatsApp">
+  <span class="wa__txt">WhatsApp</span>
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" style="order:2"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5 0a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4L9.5 7.6c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>
+</a>
 <style>
+  .progreso { position: fixed; inset: 0 0 auto 0; height: 5px; z-index: 50; }
+  .progreso span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--n) 0 33.3%, var(--m) 33.3% 66.6%, var(--y) 66.6%); }
   .cabecera { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-block: 22px; }
-  .logo img { height: 34px; width: auto; }
+  .inicio { display: inline-flex; color: var(--n); }
   nav { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pastilla { text-decoration: none; background: var(--p); padding: 9px 16px; border-radius: 999px; border: var(--borde); font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+  .pastilla { text-decoration: none; background: var(--p); padding: 9px 16px; border-radius: 999px; border: var(--borde); font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; transition: transform .15s, box-shadow .15s; }
+  .pastilla:hover { color: var(--n); transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--n); }
   .pastilla[aria-current='page'] { background: var(--y); }
   .pastilla--n { background: var(--n); color: var(--p); }
-  .pastilla--n:hover { color: var(--cy); }
+  .pastilla--n:hover { color: var(--p); box-shadow: 3px 3px 0 var(--m); }
+  .wa { position: fixed; right: 18px; bottom: 18px; z-index: 40; height: 60px; padding: 0 16px 0 20px; gap: 10px; border-radius: 999px; background: #25D366; color: var(--n); border: var(--borde); display: inline-flex; align-items: center; box-shadow: 4px 4px 0 var(--n); transition: transform .2s; font-weight: 600; text-decoration: none; animation: llega .6s cubic-bezier(.3,1.6,.5,1) 1.2s both; }
+  .wa__txt { font-size: 16px; }
+  .wa::after { content: ''; position: absolute; inset: -3px; border-radius: inherit; border: 3px solid #25D366; animation: pulso 2.4s ease-out 2s infinite; pointer-events: none; }
+  @keyframes llega { from { transform: translateY(120px); } }
+  @keyframes pulso { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+  @media (max-width: 640px) { .wa__txt { display: none; } .wa { width: 60px; padding: 0; justify-content: center; } }
+  .wa:hover { color: var(--n); transform: translate(-2px, -2px) rotate(-8deg); }
+  @media (max-width: 560px) { nav .pastilla:not(.pastilla--n) { padding: 8px 12px; font-size: 14px; } }
 </style>
+<script>
+  const barra = document.querySelector<HTMLElement>('[data-progreso]');
+  const act = () => { const h = document.documentElement; const f = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); if (barra) barra.style.transform = `scaleX(${f})`; };
+  addEventListener('scroll', act, { passive: true }); act();
+</script>

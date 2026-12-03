@@ -1,0 +1,47 @@
+---
+// Método Esfera en cinco fases: el lente entra en la esfera fase por fase. La quinta es el logo.
+import { logo, FASES } from './geo';
+const pasos = [
+  { t: 'Levantamiento', d: 'Brief, lista de productos y guía de estilo.', dia: 'Día −3' },
+  { t: 'Exposición en vivo', d: 'Sesión con cámara conectada. Apruebas en pantalla.', dia: 'Día 0' },
+  { t: 'Normalización', d: 'Color calibrado, retoque y revisión humana.', dia: 'Días 1–2' },
+  { t: 'Tienda', d: 'WhatsApp, redes, tienda y PDF de imprenta.', dia: 'Día 3' },
+  { t: 'Evaluación', d: 'Resultados y siguientes fotos.', dia: 'Día 30' },
+];
+const tintas = ['var(--cy)', 'var(--m)', 'var(--y)', 'var(--cy)', 'var(--n)'];
+---
+<ol class="fases" data-fases>
+  {pasos.map((p, i) => (
+    <li style={`--i:${i}`}>
+      <svg viewBox="-1.5 -1.5 5.6 3" class="fase__svg" aria-hidden="true"><path d={logo(3)} data-fin={FASES[i]} fill="currentColor" fill-rule="evenodd" /></svg>
+      <span class="barra" style={`background:${tintas[i]}`}></span>
+      <div class="mono meta"><span>Fase 0{i + 1}</span><span>{p.dia}</span></div>
+      <h3 class="display">{p.t}</h3>
+      <p>{p.d}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .fases { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fit, minmax(min(46%, 170px), 1fr)); }
+  .fase__svg { width: 100%; max-width: 220px; height: auto; color: var(--n); }
+  .barra { display: block; height: 4px; margin: 14px 0 10px; transform: scaleX(0); transform-origin: left; transition: transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 150ms + 300ms); }
+  .visible .barra { transform: none; }
+  .meta { display: flex; justify-content: space-between; font-size: 12px; }
+  h3 { margin: 8px 0 6px; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.05; }
+  p { margin: 0; font-size: 16px; }
+</style>
+<script>
+  import { logo, back } from './geo';
+  document.querySelectorAll<HTMLElement>('[data-fases]').forEach((ol) => {
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect(); ol.classList.add('visible');
+      ol.querySelectorAll<SVGPathElement>('path[data-fin]').forEach((p, i) => {
+        const fin = Number(p.dataset.fin);
+        if (quieto) { p.setAttribute('d', logo(fin)); return; }
+        setTimeout(() => { const t0 = performance.now(); const paso = (t: number) => { const f = Math.min(1, (t - t0) / 1200); p.setAttribute('d', logo(3 + (fin - 3) * back(f))); if (f < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }, i * 150);
+      });
+    }, { threshold: .3 });
+    io.observe(ol);
+  });
+</script>

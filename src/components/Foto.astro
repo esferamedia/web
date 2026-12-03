@@ -1,8 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
-const { nombre, alt, width = 800, class: clase, loading = 'lazy', ...resto } = Astro.props;
+const { nombre, alt, width = 800, sizes = '(max-width: 700px) 92vw, 45vw', class: clase, loading = 'lazy', ...resto } = Astro.props;
 const src = fotos[`../assets/fotos/${nombre}.jpg`]?.default;
 if (!src) throw new Error(`No encuentro la foto ${nombre}`);
+const anchos = [360, 560, 800, 1100].filter((w) => w <= src.width);
 ---
-<Image src={src} alt={alt} width={width} class={clase} loading={loading} {...resto} />
+<Image src={src} alt={alt} widths={anchos} sizes={sizes} class={clase} loading={loading} decoding="async"
+  fetchpriority={loading === 'eager' ? 'high' : undefined} format="webp" quality={78} {...resto} />

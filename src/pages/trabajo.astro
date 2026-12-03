@@ -1,27 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import Foto from '../components/Foto.astro';
+import Polaroid from '../components/Polaroid.astro';
 import trabajo from '../data/trabajo.json';
 const giros = ['-1deg', '.8deg', '-.4deg', '1.2deg', '-.8deg', '.5deg'];
 ---
 <Base titulo="Trabajo" descripcion="Foto de producto, menús, bebidas y moda hechas por Esfera.">
-  <section class="contenedor seccion" style="padding-top:32px">
+  <section class="contenedor seccion" style="padding-top:24px">
     <h1 class="display h1" style="font-size:clamp(56px,9vw,120px)">Trabajo</h1>
-    <p class="lead" style="margin-top:24px">Comida, bebidas, moda y producto. Cada foto se hizo para venderse en una tienda, un menú o una campaña.</p>
+    <p class="lead" style="margin-top:24px">Comida, bebidas, moda y producto. Cada foto llega en semitono y se enfoca cuando la ves.</p>
   </section>
   <section class="contenedor" style="padding-bottom:96px">
     <div class="muro">
       {trabajo.map((t, i) => (
-        <figure class="polaroid revelar" style={`transform:rotate(${giros[i % giros.length]})`}>
-          <Foto nombre={t.foto} alt={t.alt} width={700} />
-          <figcaption><span>{t.titulo}{t.cliente ? ` · ${t.cliente}` : ''}</span><span>{t.tipo}</span></figcaption>
-        </figure>
+        <Polaroid foto={t.foto} alt={t.alt} titulo={t.titulo} tipo={t.tipo} cliente={t.cliente} n={i + 1} giro={giros[i % giros.length]} retraso={(i % 3) * 120} />
       ))}
     </div>
   </section>
 </Base>
 <style>
-  .muro { columns: 3 300px; column-gap: 20px; }
-  .muro .polaroid { break-inside: avoid; margin-bottom: 20px; }
-  .muro .polaroid :global(img) { aspect-ratio: auto; }
+  .muro { display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 </style>

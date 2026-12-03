@@ -1,28 +1,26 @@
 ---
 import sitio from '../data/sitio.json';
-import Lente from './Lente.astro';
+import Logo from './Logo.astro';
 ---
 <footer class="oscuro">
   <div class="contenedor pie">
-    <div class="marca">
-      <Lente size={56} color="#F4F2EC" />
-      <img src="/wordmark-blanco.svg" alt="Esfera" width="113" height="40">
+    <div>
+      <Logo alto={44} color="#F4F2EC" />
+      <p class="mono" style="margin:16px 0 0;color:var(--gris-2)">Foto de producto · redes · anuncios · {sitio.ciudad}</p>
     </div>
-    <div class="datos mono">
-      <a href={`https://wa.me/${sitio.whatsapp}`}>WhatsApp {sitio.whatsappTexto}</a>
-      <a href={`https://instagram.com/${sitio.instagram}`}>@{sitio.instagram}</a>
-      <span>{sitio.ciudad}</span>
+    <div class="datos">
+      <a class="mono" href={`https://wa.me/${sitio.whatsapp}`}>WhatsApp {sitio.whatsappTexto}</a>
+      <a class="mono" href={`https://instagram.com/${sitio.instagram}`}>@{sitio.instagram}</a>
+      <a class="mono" href={sitio.formulario}>Diagnóstico Foco</a>
     </div>
   </div>
   <div aria-hidden="true" class="cmy"><span></span><span></span><span></span></div>
 </footer>
 <style>
-  .pie { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; padding-block: 48px; }
-  .marca { display: flex; align-items: center; gap: 16px; }
-  .marca img { height: 40px; width: auto; }
-  .datos { display: flex; flex-wrap: wrap; gap: 24px; }
+  .pie { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; padding-block: 56px 88px; }
+  .datos { display: flex; flex-direction: column; gap: 10px; }
   .datos a { color: var(--p); }
-  .cmy { display: flex; height: 10px; }
+  .cmy { display: flex; height: 12px; }
   .cmy span { flex: 1; }
   .cmy span:nth-child(1) { background: var(--cy); }
   .cmy span:nth-child(2) { background: var(--m); }

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import nunito from '@fontsource/nunito/files/nunito-latin-900-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import sitio from '../data/sitio.json';
@@ -17,6 +18,7 @@ const og = new URL('/og.png', Astro.site);
   <meta name="description" content={descripcion}>
   <link rel="canonical" href={url}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href={nunito} as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#5DCAE5">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">

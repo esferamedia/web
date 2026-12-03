@@ -1,0 +1,16 @@
+---
+import { esferaSemitono } from './geo';
+const { size = 320, color = 'currentColor', class: clase = '', aberracion = false } = Astro.props;
+const puntos = esferaSemitono(0.075);
+---
+<svg class={`es ${clase} ${aberracion ? 'es--ab' : ''}`} viewBox="-1.05 -1.05 2.1 2.1" width={size} height={size} aria-hidden="true">
+  {aberracion && <g fill="#5DCAE5" transform="translate(-0.03 0)" set:html={puntos} />}
+  {aberracion && <g fill="#ED1253" transform="translate(0.03 0)" set:html={puntos} />}
+  <g fill={color} set:html={puntos} />
+</svg>
+<style>
+  .es { display: block; animation: rota 24s linear infinite; }
+  .es--ab g:not(:last-child) { mix-blend-mode: screen; opacity: .85; }
+  @keyframes rota { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .es { animation: none; } }
+</style>

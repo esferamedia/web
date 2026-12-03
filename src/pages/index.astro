@@ -1,95 +1,154 @@
 ---
 import Base from '../layouts/Base.astro';
-import Foto from '../components/Foto.astro';
-import Lente from '../components/Lente.astro';
+import LenteFoco from '../components/LenteFoco.astro';
+import Polaroid from '../components/Polaroid.astro';
 import Indice from '../components/Indice.astro';
 import Paquetes from '../components/Paquetes.astro';
+import Marquee from '../components/Marquee.astro';
+import Fases from '../components/Fases.astro';
+import CRT from '../components/CRT.astro';
+import EsferaSemitono from '../components/EsferaSemitono.astro';
+import Lente from '../components/Lente.astro';
 import sitio from '../data/sitio.json';
 import trabajo from '../data/trabajo.json';
 const destacados = trabajo.slice(0, 3);
 const giros = ['-1.5deg', '1deg', '-0.5deg'];
+const palabras = ['Tu', 'negocio,', 'en', 'foco.'];
 ---
 <Base>
+  <!-- HERO · tinta: cian (lo técnico, la web) -->
   <section class="contenedor hero">
     <div class="hero__texto">
-      <h1 class="display h1">Tu negocio,<br>en foco.</h1>
-      <p class="lead">Foto de producto para tiendas en línea, catálogos y menús. Primero medimos tu imagen, luego la arreglamos.</p>
-      <div class="acciones">
-        <a href={sitio.formulario} class="boton boton--m">Mide tu Índice Foco</a>
-        <a href={`https://wa.me/${sitio.whatsapp}`} class="boton">WhatsApp</a>
+      <p class="mono kicker"><span class="punto"></span> Estudio de imagen comercial · {sitio.ciudad}</p>
+      <h1 class="display h1 hero__h1" aria-label="Tu negocio, en foco.">
+        {palabras.map((p, i) => (
+          <><span class="palabra" aria-hidden="true"><span style={`animation-delay:${120 + i * 110}ms`}>{p}</span></span>{i === 1 && <br />}</>
+        ))}
+      </h1>
+      <p class="lead aparece" style="animation-delay:.6s">Fotos de producto, redes y anuncios para negocios que venden en línea, por catálogo o por WhatsApp. Primero medimos tu imagen, luego la enfocamos.</p>
+      <div class="acciones aparece" style="animation-delay:.75s">
+        <a href={sitio.formulario} class="boton boton--n">Mide tu Índice Foco</a>
+        <a href="#paquetes" class="boton">Ver paquetes</a>
       </div>
+      <dl class="datos mono aparece" style="animation-delay:.9s">
+        <div><dt>Entrega</dt><dd>72 h</dd></div>
+        <div><dt>Diagnóstico</dt><dd>$0</dd></div>
+        <div><dt>Cupo</dt><dd>{sitio.cupoSemanal}/semana</dd></div>
+      </dl>
     </div>
-    <div class="hero__collage" aria-label="Muestras de trabajo">
-      <Foto nombre="moda-auto-ht" alt="Retrato de moda en semitono" width={700} class="c1" loading="eager" />
-      <Foto nombre="mates-blanco-ht" alt="Mates en semitono" width={700} class="c2" loading="eager" />
-      <div class="sticker c3"><span class="display">GRATIS</span><span class="mono">{sitio.cupoSemanal} por semana</span></div>
-      <div class="rec mono" aria-hidden="true"><span class="punto"></span>REC · f/8</div>
-      <div class="c4" aria-hidden="true"><Lente size={120} color="#0A0A0A" /></div>
+    <div class="hero__visual">
+      <LenteFoco nombre="mates-blanco" alt="Tres mates de calabaza con virola de metal sobre fondo blanco" radio={120} class="hero__foto" />
+      <div class="sticker gratis"><span class="display">GRATIS</span><span class="mono">Diagnóstico Foco</span></div>
+      <div class="rec mono" aria-hidden="true"><span class="punto"></span>REC · 1/125 · f/08</div>
     </div>
   </section>
 
-  <section class="oscuro">
+  <Marquee items={['Foto de producto', 'Catálogos', 'Menús', 'Tiendas en línea', 'Redes para consultorios', 'Anuncios en Meta', 'Identidad']} />
+
+  <!-- ÍNDICE · tinta: cian sobre negro (datos) -->
+  <section class="oscuro rel">
+    <div class="esfera-fondo" aria-hidden="true"><EsferaSemitono size={620} color="#1F1F1F" /></div>
     <div class="contenedor seccion dos">
       <div class="revelar">
         <p class="mono" style="color:var(--cy);margin:0 0 14px">Índice Foco · ejemplo real</p>
         <h2 class="display h2">De 48 a 79 con dos arreglos.</h2>
         <p class="lead" style="color:var(--gris);margin-top:20px">Un consultorio en Chetumal tenía buena interacción y fotos que no eran suyas. Con fotos propias y una invitación clara a agendar, su índice sube 31 puntos.</p>
+        <a href={sitio.formulario} class="boton" style="margin-top:28px">Quiero mi índice</a>
       </div>
       <Indice antes={48} despues={79} />
     </div>
   </section>
 
-  <section class="contenedor seccion">
-    <div class="titulo-fila">
-      <h2 class="display h2">Trabajo</h2>
-      <a href="/trabajo" class="mono">Ver todo →</a>
-    </div>
-    <div class="polaroids">
-      {destacados.map((t, i) => (
-        <figure class="polaroid revelar" style={`transform:rotate(${giros[i]})`}>
-          <Foto nombre={t.foto} alt={t.alt} width={600} />
-          <figcaption><span>{t.titulo}</span><span>{t.tipo}</span></figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
-
-  <section class="amarillo">
+  <!-- TRABAJO · papel, fichas de laboratorio -->
+  <section class="papel">
     <div class="contenedor seccion">
-      <h2 class="display h2">Elige tu paquete</h2>
-      <p style="margin:8px 0 36px">Precios 2027 en MXN. Sin sorpresas.</p>
-      <Paquetes />
-      <p style="margin:28px 0 0;font-weight:600">Por producto desde $160 · Enfoque Mensual desde $3,500 · <a href="/paquetes">Ver todos los precios</a></p>
+      <div class="titulo-fila">
+        <h2 class="display h2">Trabajo</h2>
+        <a href="/trabajo/" class="mono">Ver las 14 piezas →</a>
+      </div>
+      <p class="mono" style="margin:-16px 0 32px">Llegan en semitono. Se enfocan cuando las ves.</p>
+      <div class="polaroids">
+        {destacados.map((t, i) => (
+          <Polaroid foto={t.foto} alt={t.alt} titulo={t.titulo} tipo={t.tipo} cliente={t.cliente} giro={giros[i]} retraso={i * 140} n={i + 1} />
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="contenedor seccion cierre revelar">
-    <h2 class="display" style="font-size:clamp(44px,7vw,88px);line-height:.95">¿Cuánto mide tu negocio?</h2>
-    <p class="lead" style="margin:20px auto 0">Dos minutos de preguntas. Si entras al cupo de la semana, te mandamos tu Índice Foco por WhatsApp.</p>
-    <a href={sitio.formulario} class="boton boton--n" style="margin-top:28px">Solicitar diagnóstico</a>
+  <!-- PAQUETES · tinta: magenta (lo comercial) sobre negro -->
+  <section class="oscuro" id="paquetes">
+    <div class="contenedor seccion">
+      <p class="mono" style="color:var(--m);margin:0 0 12px">Paquetes 2027 · MXN</p>
+      <h2 class="display h2" style="margin-bottom:28px">¿Qué vendes?</h2>
+      <Paquetes />
+      <p style="margin:28px 0 0;font-weight:600"><a href="/paquetes/">Ver todos los paquetes y lo que incluyen →</a></p>
+    </div>
+  </section>
+
+  <!-- MÉTODO · papel, cinco fases + pantalla CRT -->
+  <section class="papel">
+    <div class="contenedor seccion metodo">
+      <div>
+        <p class="mono" style="margin:0 0 12px">El método Esfera</p>
+        <h2 class="display h2">Cinco fases de enfoque.</h2>
+        <p class="lead" style="margin:16px 0 40px">El lente entra en la esfera fase por fase. Cuando llega al centro, tu producto está listo para vender: catálogo, tienda y redes en 72 horas.</p>
+        <Fases />
+      </div>
+      <CRT src="/video/enfoca.mp4" poster="/video/enfoca.jpg" label="Animación del método Esfera" />
+    </div>
+  </section>
+
+  <Marquee items={['Tu producto, tal como es', 'Tu negocio, en foco']} fondo="var(--m)" color="var(--p)" velocidad={30} invertir />
+
+  <!-- CIERRE · tinta: amarillo (aviso, promoción) -->
+  <section class="amarillo rel">
+    <div class="contenedor seccion cierre revelar">
+      <Lente size={110} modo="loop" color="#0A0A0A" label="" />
+      <h2 class="display" style="font-size:clamp(44px,7vw,96px);line-height:.95;margin-top:24px">¿Cuánto mide<br>tu negocio?</h2>
+      <p class="lead" style="margin:20px auto 0">Dos minutos de preguntas. Si entras al cupo de la semana, te mandamos tu Índice Foco por WhatsApp.</p>
+      <a href={sitio.formulario} class="boton boton--n" style="margin-top:28px">Solicitar diagnóstico</a>
+    </div>
   </section>
 </Base>
 
 <style>
-  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 96px; }
+  .rel { position: relative; overflow: hidden; }
+  .papel { background: var(--p); }
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 24px; padding-bottom: 88px; }
   .hero__texto { flex: 1 1 520px; min-width: 0; }
+  .hero__h1 { font-size: clamp(54px, 7.6vw, 116px); }
+  .kicker { margin: 0 0 22px; display: flex; align-items: center; gap: 10px; }
+  .palabra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-right: .18em; }
+  .palabra > span { display: inline-block; animation: sube .9s cubic-bezier(.2,.9,.2,1) both; }
   .hero__texto .lead { margin-top: 28px; }
+  .aparece { animation: aparece .8s ease both; }
   .acciones { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero__collage { flex: 1 1 440px; min-width: 0; position: relative; height: clamp(420px, 48vw, 560px); }
-  .hero__collage :global(.c1) { position: absolute; left: 0; top: 0; width: 58%; height: 78%; object-fit: cover; border: var(--borde); animation: flota 7s ease-in-out infinite; }
-  .hero__collage :global(.c2) { position: absolute; right: 0; bottom: 0; width: 62%; height: 52%; object-fit: cover; border: var(--borde); animation: flota 8s ease-in-out -3s infinite; }
-  .c3 { position: absolute; left: 44%; top: 36%; width: clamp(120px, 12vw, 150px); aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); animation: gira 10s ease-in-out infinite; }
-  .c3 .display { font-size: clamp(26px, 2.6vw, 34px); line-height: 1; }
-  .c3 .mono { font-size: 11px; margin-top: 4px; }
-  .c4 { position: absolute; left: 4%; bottom: 2%; }
-  .rec { position: absolute; right: 6%; top: 5%; background: var(--n); color: var(--cy); padding: 8px 12px; transform: rotate(4deg); display: flex; align-items: center; gap: 8px; }
-  .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--m); animation: parpadea 1.2s steps(2) infinite; }
-  .dos { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
-  .dos > * { flex: 1 1 420px; min-width: 0; }
-  .titulo-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 32px; }
-  .polaroids { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-  .cierre { text-align: center; }
-  @keyframes flota { 50% { translate: 0 -10px; } }
-  @keyframes gira { 50% { transform: rotate(-4deg) scale(1.04); } }
+  .datos { display: flex; flex-wrap: wrap; margin: 36px 0 0; border: var(--borde); width: fit-content; background: var(--p); }
+  .datos div { padding: 10px 16px; border-right: var(--borde); }
+  .datos div:last-child { border-right: 0; }
+  .datos dt { font-size: 11px; opacity: .7; }
+  .datos dd { margin: 2px 0 0; font-family: var(--display); font-weight: 900; font-size: 22px; letter-spacing: 0; text-transform: none; }
+  .hero__visual { flex: 1 1 440px; min-width: 0; position: relative; }
+  .hero__visual :global(.hero__foto) { width: 100%; aspect-ratio: 4 / 3.4; height: auto; box-shadow: -6px 0 0 var(--cy), 6px 0 0 var(--m), 12px 12px 0 var(--n); animation: aparece 1s ease .2s both; }
+  .gratis { position: absolute; left: -36px; bottom: 48px; width: clamp(130px, 12vw, 150px); aspect-ratio: 1; border-radius: 50%; background: var(--p); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; transform: rotate(-12deg); animation: gira 9s ease-in-out infinite; z-index: 3; }
+  .gratis .display { font-size: clamp(26px, 2.6vw, 34px); line-height: 1; }
+  .gratis .mono { font-size: 10px; margin-top: 4px; }
+  .rec { position: absolute; right: 16px; top: 16px; background: var(--n); color: var(--p); padding: 8px 12px; display: flex; align-items: center; gap: 8px; z-index: 3; }
+  .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--n); display: inline-block; animation: parpadea 1.2s steps(2) infinite; }
+  .rec .punto { background: var(--m); }
+  .esfera-fondo { position: absolute; right: -160px; top: -80px; pointer-events: none; }
+  .dos { position: relative; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .dos > :global(*) { flex: 1 1 420px; min-width: 0; }
+  .titulo-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+  .polaroids { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .metodo { display: grid; gap: 56px; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); align-items: center; }
+  @media (max-width: 900px) { .metodo { grid-template-columns: 1fr; } }
+  .cierre { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .oscuro :global(.boton:not(.boton--m)) { border-color: var(--p); }
+  @keyframes sube { from { transform: translateY(105%); } }
+  @keyframes aparece { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes gira { 50% { transform: rotate(-2deg) scale(1.05); } }
   @keyframes parpadea { 50% { opacity: 0; } }
+  @media (max-width: 700px) { .gratis { left: auto; right: -6px; bottom: -28px; } }
+  @media (prefers-reduced-motion: reduce) { .palabra > span, .aparece { animation: none; } }
 </style>

@@ -1,0 +1,13 @@
+---
+// Isotipo CMY: tres tintas encimadas, ligeramente desfasadas, en modo multiplicar.
+import { logo } from './geo';
+const { size = 200 } = Astro.props;
+const capas = [['#5DCAE5', -0.07, 0.03], ['#ED1253', 0.05, -0.03], ['#E5CA1F', 0.01, 0.06]];
+---
+<svg viewBox="-1.6 -1.6 3.7 3.2" width={size * 3.7 / 3.2} height={size} aria-hidden="true" class="cmy-iso">
+  {capas.map(([c, x, y], i) => <path d={logo(1)} fill={c} fill-rule="evenodd" transform={`translate(${x} ${y})`} style={`mix-blend-mode:multiply;--i:${i}`} />)}
+</svg>
+<style>
+  .cmy-iso path { animation: registro 5s ease-in-out infinite; animation-delay: calc(var(--i) * -1.6s); }
+  @keyframes registro { 50% { translate: 0 0; } 25% { translate: .04px -.03px; } 75% { translate: -.03px .04px; } }
+</style>

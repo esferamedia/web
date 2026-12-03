@@ -1,29 +1,30 @@
 ---
-// Isotipo Esfera: C(0,0,√2) + C(d,0,1) + C(0,0,.5) con relleno evenodd.
-// d va de 0 a 1 y regresa: el lente "enfoca".
-const { size = 160, color = '#0A0A0A', class: clase = '', label = 'Esfera' } = Astro.props;
-const c = (cx, r) => `M${cx - r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-const d0 = 0.35;
-const path = c(0, 141.42) + c(d0 * 100, 100) + c(0, 50);
+// Isotipo. Entrada oficial: el lente entra de la fase 01 (d=3) a la 05 (d=1) en 1.2 s y se detiene en el logo.
+import { logo } from './geo';
+const { size = 48, color = 'currentColor', modo = 'entrada', class: clase = '', label = 'Esfera', d = 1 } = Astro.props;
+const w = size * (3.5 / 2.9);
 ---
-<svg class={`lente ${clase}`} viewBox="-150 -150 300 300" width={size} height={size} role="img" aria-label={label}>
-  <path d={path} fill={color} fill-rule="evenodd" data-lente />
+<svg class={`lente ${clase}`} viewBox="-1.45 -1.45 3.5 2.9" width={w} height={size} role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'} data-lente={modo} data-d={d} style="overflow:visible">
+  <path d={logo(d)} fill={color} fill-rule="evenodd" />
 </svg>
 <script>
-  const c = (cx: number, r: number) => `M${cx - r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+  import { logo, back } from './geo';
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<SVGPathElement>('[data-lente]').forEach((p) => {
-    if (quieto) return;
-    let t0 = performance.now();
-    const ciclo = 4200;
-    const paso = (t: number) => {
-      const f = ((t - t0) % ciclo) / ciclo;
-      // sube rápido, se queda enfocado, regresa suave
-      const e = f < .35 ? Math.sin((f / .35) * Math.PI / 2) : f < .6 ? 1 : Math.cos(((f - .6) / .4) * Math.PI / 2);
-      const d = e * 0.41;
-      p.setAttribute('d', c(0, 141.42) + c(d * 100, 100) + c(0, 50));
-      requestAnimationFrame(paso);
-    };
+  const anima = (p: SVGPathElement, desde: number, hasta: number, dur = 1200) => {
+    const t0 = performance.now();
+    const paso = (t: number) => { const f = Math.min(1, (t - t0) / dur); p.setAttribute('d', logo(desde + (hasta - desde) * back(f))); if (f < 1) requestAnimationFrame(paso); };
     requestAnimationFrame(paso);
+  };
+  document.querySelectorAll<SVGSVGElement>('svg[data-lente]').forEach((svg) => {
+    const p = svg.querySelector('path')!; const fin = Number(svg.dataset.d || 1);
+    if (quieto || svg.dataset.lente === 'fijo') return;
+    if (svg.dataset.lente === 'loop') {
+      const ciclo = () => { anima(p, 3, fin); setTimeout(() => anima(p, fin, 3, 900), 3200); };
+      ciclo(); setInterval(ciclo, 5200); return;
+    }
+    p.setAttribute('d', logo(3));
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { anima(p, 3, fin); io.disconnect(); } }, { threshold: .5 });
+    io.observe(svg);
+    (svg.closest('a') || svg).addEventListener('mouseenter', () => anima(p, 2.2, fin, 900));
   });
 </script>
