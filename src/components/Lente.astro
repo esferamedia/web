@@ -1,0 +1,29 @@
+---
+// Isotipo Esfera: C(0,0,√2) + C(d,0,1) + C(0,0,.5) con relleno evenodd.
+// d va de 0 a 1 y regresa: el lente "enfoca".
+const { size = 160, color = '#0A0A0A', class: clase = '', label = 'Esfera' } = Astro.props;
+const c = (cx, r) => `M${cx - r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const d0 = 0.35;
+const path = c(0, 141.42) + c(d0 * 100, 100) + c(0, 50);
+---
+<svg class={`lente ${clase}`} viewBox="-150 -150 300 300" width={size} height={size} role="img" aria-label={label}>
+  <path d={path} fill={color} fill-rule="evenodd" data-lente />
+</svg>
+<script>
+  const c = (cx: number, r: number) => `M${cx - r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<SVGPathElement>('[data-lente]').forEach((p) => {
+    if (quieto) return;
+    let t0 = performance.now();
+    const ciclo = 4200;
+    const paso = (t: number) => {
+      const f = ((t - t0) % ciclo) / ciclo;
+      // sube rápido, se queda enfocado, regresa suave
+      const e = f < .35 ? Math.sin((f / .35) * Math.PI / 2) : f < .6 ? 1 : Math.cos(((f - .6) / .4) * Math.PI / 2);
+      const d = e * 0.41;
+      p.setAttribute('d', c(0, 141.42) + c(d * 100, 100) + c(0, 50));
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  });
+</script>

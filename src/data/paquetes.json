@@ -1,0 +1,6 @@
+[
+  { "id": "prueba", "nombre": "Prueba", "precio": "$490", "etiqueta": "Para empezar", "corto": "Un producto, como en tu catálogo completo.", "incluye": ["1 producto", "Fondo blanco o escena sencilla", "Archivos listos para tu tienda"], "destacado": false },
+  { "id": "sesion-foco", "nombre": "Sesión Foco", "precio": "$4,900", "etiqueta": "El más pedido", "corto": "Tu línea de productos en estudio.", "incluye": ["Sesión en estudio", "Producto en fondo y en escena", "Color fiel a tu marca"], "destacado": true },
+  { "id": "menu", "nombre": "Menú que vende", "precio": "$6,900", "etiqueta": "Restaurantes", "corto": "Fotos y diseño de tu menú.", "incluye": ["Fotos de platillos", "Diseño del menú", "Versiones para mesa, redes y apps de entrega"], "destacado": false },
+  { "id": "tienda-lista", "nombre": "Tienda Lista", "precio": "$9,900", "etiqueta": "Tienda en línea", "corto": "Tu tienda en línea armada. $14,900 con fotos.", "incluye": ["Tienda armada y publicada", "Productos cargados", "Opción con fotos: $14,900"], "destacado": false }
+]

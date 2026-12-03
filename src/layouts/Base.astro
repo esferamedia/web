@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import sitio from '../data/sitio.json';
+const { titulo, descripcion = sitio.descripcion } = Astro.props;
+const tituloFinal = titulo ? `${titulo} · Esfera` : `Esfera · ${sitio.promesa}`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+---
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{tituloFinal}</title>
+  <meta name="description" content={descripcion}>
+  <link rel="canonical" href={url}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#5DCAE5">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Esfera">
+  <meta property="og:title" content={tituloFinal}>
+  <meta property="og:description" content={descripcion}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content={og}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Esfera',
+    description: sitio.descripcion, url: 'https://esferamedia.mx', telephone: '+52 983 110 9481',
+    address: { '@type': 'PostalAddress', addressLocality: 'Chetumal', addressRegion: 'Quintana Roo', addressCountry: 'MX' },
+    sameAs: [`https://instagram.com/${sitio.instagram}`]
+  })} />
+</head>
+<body>
+  <a href="#contenido" class="saltar">Saltar al contenido</a>
+  <Header />
+  <main id="contenido"><slot /></main>
+  <Footer />
+  <script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .15 });
+    document.querySelectorAll('.revelar').forEach((el) => io.observe(el));
+  </script>
+  <style>
+    .saltar { position: absolute; left: -9999px; }
+    .saltar:focus { left: 16px; top: 16px; background: var(--n); color: var(--p); padding: 12px; z-index: 10; }
+  </style>
+</body>
+</html>

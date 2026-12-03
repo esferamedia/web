@@ -1,0 +1,16 @@
+[
+  { "foto": "yerba-paquetes", "titulo": "Yerba", "tipo": "Catálogo", "cliente": "Dos Piantaos", "alt": "Paquetes de yerba sobre fondo blanco" },
+  { "foto": "coctel-oscuro", "titulo": "Coctel", "tipo": "Menú", "cliente": "", "alt": "Coctel sobre mesa de granito" },
+  { "foto": "moda-sudadera", "titulo": "Sudadera", "tipo": "Lookbook", "cliente": "", "alt": "Modelo con sudadera estampada" },
+  { "foto": "alfajores", "titulo": "Alfajores", "tipo": "Escena", "cliente": "Dos Piantaos", "alt": "Alfajores y mate sobre mantel a cuadros" },
+  { "foto": "mates-blanco", "titulo": "Mates", "tipo": "Catálogo", "cliente": "Dos Piantaos", "alt": "Tres mates de calabaza sobre fondo blanco" },
+  { "foto": "moda-auto", "titulo": "Gabardina", "tipo": "Campaña", "cliente": "", "alt": "Modelo con gabardina pintada junto a un auto rojo" },
+  { "foto": "empanadas", "titulo": "Empanadas", "tipo": "Menú", "cliente": "Dos Piantaos", "alt": "Empanadas y salsa en tabla de madera" },
+  { "foto": "mate-caja", "titulo": "Mate de plata", "tipo": "Producto", "cliente": "Dos Piantaos", "alt": "Mate de plata en su caja" },
+  { "foto": "copas", "titulo": "Copas", "tipo": "Bebidas", "cliente": "", "alt": "Tres copas de gin con fruta" },
+  { "foto": "yerba-agua", "titulo": "Cebado", "tipo": "Acción", "cliente": "Dos Piantaos", "alt": "Mano sirviendo agua en un mate" },
+  { "foto": "moda-gorra", "titulo": "Gorra", "tipo": "Lookbook", "cliente": "", "alt": "Modelo con gorra blanca y lentes" },
+  { "foto": "martinis", "titulo": "Martinis", "tipo": "Bebidas", "cliente": "", "alt": "Dos martinis en mesa de madera" },
+  { "foto": "huevos-pan", "titulo": "Desayuno", "tipo": "Menú", "cliente": "", "alt": "Pan artesanal y huevos estrellados" },
+  { "foto": "sopa", "titulo": "Sopa", "tipo": "Menú", "cliente": "", "alt": "Sopa roja con queso y rábanos" }
+]

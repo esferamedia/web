@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Lente from '../components/Lente.astro';
+import Indice from '../components/Indice.astro';
+import Paquetes from '../components/Paquetes.astro';
+import sitio from '../data/sitio.json';
+import trabajo from '../data/trabajo.json';
+const destacados = trabajo.slice(0, 3);
+const giros = ['-1.5deg', '1deg', '-0.5deg'];
+---
+<Base>
+  <section class="contenedor hero">
+    <div class="hero__texto">
+      <h1 class="display h1">Tu negocio,<br>en foco.</h1>
+      <p class="lead">Foto de producto para tiendas en línea, catálogos y menús. Primero medimos tu imagen, luego la arreglamos.</p>
+      <div class="acciones">
+        <a href={sitio.formulario} class="boton boton--m">Mide tu Índice Foco</a>
+        <a href={`https://wa.me/${sitio.whatsapp}`} class="boton">WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero__collage" aria-label="Muestras de trabajo">
+      <Foto nombre="moda-auto-ht" alt="Retrato de moda en semitono" width={700} class="c1" loading="eager" />
+      <Foto nombre="mates-blanco-ht" alt="Mates en semitono" width={700} class="c2" loading="eager" />
+      <div class="sticker c3"><span class="display">GRATIS</span><span class="mono">{sitio.cupoSemanal} por semana</span></div>
+      <div class="rec mono" aria-hidden="true"><span class="punto"></span>REC · f/8</div>
+      <div class="c4" aria-hidden="true"><Lente size={120} color="#0A0A0A" /></div>
+    </div>
+  </section>
+
+  <section class="oscuro">
+    <div class="contenedor seccion dos">
+      <div class="revelar">
+        <p class="mono" style="color:var(--cy);margin:0 0 14px">Índice Foco · ejemplo real</p>
+        <h2 class="display h2">De 48 a 79 con dos arreglos.</h2>
+        <p class="lead" style="color:var(--gris);margin-top:20px">Un consultorio en Chetumal tenía buena interacción y fotos que no eran suyas. Con fotos propias y una invitación clara a agendar, su índice sube 31 puntos.</p>
+      </div>
+      <Indice antes={48} despues={79} />
+    </div>
+  </section>
+
+  <section class="contenedor seccion">
+    <div class="titulo-fila">
+      <h2 class="display h2">Trabajo</h2>
+      <a href="/trabajo" class="mono">Ver todo →</a>
+    </div>
+    <div class="polaroids">
+      {destacados.map((t, i) => (
+        <figure class="polaroid revelar" style={`transform:rotate(${giros[i]})`}>
+          <Foto nombre={t.foto} alt={t.alt} width={600} />
+          <figcaption><span>{t.titulo}</span><span>{t.tipo}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="amarillo">
+    <div class="contenedor seccion">
+      <h2 class="display h2">Elige tu paquete</h2>
+      <p style="margin:8px 0 36px">Precios 2027 en MXN. Sin sorpresas.</p>
+      <Paquetes />
+      <p style="margin:28px 0 0;font-weight:600">Por producto desde $160 · Enfoque Mensual desde $3,500 · <a href="/paquetes">Ver todos los precios</a></p>
+    </div>
+  </section>
+
+  <section class="contenedor seccion cierre revelar">
+    <h2 class="display" style="font-size:clamp(44px,7vw,88px);line-height:.95">¿Cuánto mide tu negocio?</h2>
+    <p class="lead" style="margin:20px auto 0">Dos minutos de preguntas. Si entras al cupo de la semana, te mandamos tu Índice Foco por WhatsApp.</p>
+    <a href={sitio.formulario} class="boton boton--n" style="margin-top:28px">Solicitar diagnóstico</a>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 96px; }
+  .hero__texto { flex: 1 1 520px; min-width: 0; }
+  .hero__texto .lead { margin-top: 28px; }
+  .acciones { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero__collage { flex: 1 1 440px; min-width: 0; position: relative; height: clamp(420px, 48vw, 560px); }
+  .hero__collage :global(.c1) { position: absolute; left: 0; top: 0; width: 58%; height: 78%; object-fit: cover; border: var(--borde); animation: flota 7s ease-in-out infinite; }
+  .hero__collage :global(.c2) { position: absolute; right: 0; bottom: 0; width: 62%; height: 52%; object-fit: cover; border: var(--borde); animation: flota 8s ease-in-out -3s infinite; }
+  .c3 { position: absolute; left: 44%; top: 36%; width: clamp(120px, 12vw, 150px); aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); animation: gira 10s ease-in-out infinite; }
+  .c3 .display { font-size: clamp(26px, 2.6vw, 34px); line-height: 1; }
+  .c3 .mono { font-size: 11px; margin-top: 4px; }
+  .c4 { position: absolute; left: 4%; bottom: 2%; }
+  .rec { position: absolute; right: 6%; top: 5%; background: var(--n); color: var(--cy); padding: 8px 12px; transform: rotate(4deg); display: flex; align-items: center; gap: 8px; }
+  .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--m); animation: parpadea 1.2s steps(2) infinite; }
+  .dos { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .dos > * { flex: 1 1 420px; min-width: 0; }
+  .titulo-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 32px; }
+  .polaroids { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .cierre { text-align: center; }
+  @keyframes flota { 50% { translate: 0 -10px; } }
+  @keyframes gira { 50% { transform: rotate(-4deg) scale(1.04); } }
+  @keyframes parpadea { 50% { opacity: 0; } }
+</style>

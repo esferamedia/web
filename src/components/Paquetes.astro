@@ -1,0 +1,18 @@
+---
+import paquetes from '../data/paquetes.json';
+const giros = ['-1.2deg', '0.8deg', '-0.6deg', '1deg'];
+---
+<div class="rejilla">
+  {paquetes.map((p, i) => (
+    <article class:list={['tarjeta', { 'tarjeta--n': p.destacado }]} style={`transform:rotate(${giros[i % 4]})`}>
+      <p class="mono etiqueta">{p.etiqueta}</p>
+      <h3 class="display h3">{p.nombre}</h3>
+      <p class="precio" style={p.destacado ? 'color:var(--cy)' : ''}>{p.precio}</p>
+      <p style="margin:0">{p.corto}</p>
+    </article>
+  ))}
+</div>
+<style>
+  .etiqueta { margin: 0; font-size: 12px; color: var(--m); }
+  .tarjeta--n .etiqueta { color: var(--y); }
+</style>

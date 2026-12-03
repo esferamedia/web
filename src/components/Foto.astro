@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
+const { nombre, alt, width = 800, class: clase, loading = 'lazy', ...resto } = Astro.props;
+const src = fotos[`../assets/fotos/${nombre}.jpg`]?.default;
+if (!src) throw new Error(`No encuentro la foto ${nombre}`);
+---
+<Image src={src} alt={alt} width={width} class={clase} loading={loading} {...resto} />

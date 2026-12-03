@@ -1,0 +1,39 @@
+---
+const { antes = 48, despues = 79 } = Astro.props;
+---
+<div class="indice" data-indice>
+  <div>
+    <div class="fila mono"><span>Antes</span><span data-n={antes}>{antes}</span></div>
+    <div class="barra"><div class="relleno relleno--m" style={`--v:${antes}%`}></div></div>
+  </div>
+  <div>
+    <div class="fila mono"><span>Con 2 arreglos</span><span data-n={despues}>{despues}</span></div>
+    <div class="barra"><div class="relleno relleno--cy" style={`--v:${despues}%`}></div></div>
+  </div>
+  <p class="mono nota">Interacción · Reseñas · Fotos propias · Invitación a comprar · Identidad · Constancia</p>
+</div>
+<style>
+  .indice { display: flex; flex-direction: column; gap: 18px; }
+  .fila { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .fila span:last-child { font-family: var(--display); font-size: 28px; letter-spacing: 0; }
+  .barra { height: 28px; background: #2A2A2A; }
+  .relleno { height: 100%; width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .relleno--m { background: var(--m); }
+  .relleno--cy { background: var(--cy); transition-delay: .3s; }
+  .activo .relleno { width: var(--v); }
+  .nota { color: var(--gris-2); font-size: 12px; margin: 6px 0 0; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-indice]').forEach((el) => {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      el.classList.add('activo'); io.disconnect();
+      el.querySelectorAll<HTMLElement>('[data-n]').forEach((n) => {
+        const fin = Number(n.dataset.n); const t0 = performance.now();
+        const paso = (t: number) => { const f = Math.min(1, (t - t0) / 1400); n.textContent = String(Math.round(fin * (1 - Math.pow(1 - f, 3)))); if (f < 1) requestAnimationFrame(paso); };
+        requestAnimationFrame(paso);
+      });
+    }, { threshold: .4 });
+    io.observe(el);
+  });
+</script>

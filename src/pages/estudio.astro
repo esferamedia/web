@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Lente from '../components/Lente.astro';
+import sitio from '../data/sitio.json';
+const pasos = [
+  { n: '01', t: 'Diagnóstico', d: 'Medimos tu imagen en redes y en Google antes de cobrarte algo.', c: 'var(--cy)' },
+  { n: '02', t: 'Sesión', d: 'Fotografiamos en estudio con luz y color controlados.', c: 'var(--m)' },
+  { n: '03', t: 'Entrega', d: 'Archivos con el tamaño que pide tu tienda, tu catálogo o tus redes.', c: 'var(--y)' },
+];
+---
+<Base titulo="Estudio" descripcion="Esfera es un estudio de foto de producto en Chetumal, Quintana Roo.">
+  <section class="contenedor seccion hero">
+    <div>
+      <h1 class="display h1" style="font-size:clamp(56px,9vw,120px)">Tu producto,<br>tal como es.</h1>
+      <p class="lead" style="margin-top:24px">Esfera es un estudio de foto de producto en {sitio.ciudad}. Trabajamos con negocios que venden en línea, por catálogo o por WhatsApp, y necesitan que su producto se vea igual que en persona.</p>
+    </div>
+    <Lente size={260} />
+  </section>
+  <section class="oscuro">
+    <div class="contenedor seccion rejilla">
+      {pasos.map((p) => (
+        <div class="revelar">
+          <p class="mono" style={`color:${p.c};margin:0`}>{p.n}</p>
+          <h2 class="display h3" style="margin:10px 0 8px">{p.t}</h2>
+          <p style="margin:0;color:var(--gris)">{p.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="contenedor seccion contacto">
+    <h2 class="display h2">Hablemos</h2>
+    <div class="acciones">
+      <a class="boton boton--m" href={`https://wa.me/${sitio.whatsapp}`}>WhatsApp {sitio.whatsappTexto}</a>
+      <a class="boton" href={`https://instagram.com/${sitio.instagram}`}>@{sitio.instagram}</a>
+      <a class="boton boton--n" href={sitio.formulario}>Diagnóstico gratis</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between; padding-top: 32px; }
+  .hero > div { flex: 1 1 520px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+</style>

@@ -1,0 +1,27 @@
+---
+import sitio from '../data/sitio.json';
+const ruta = Astro.url.pathname;
+const links = [
+  { href: '/paquetes', texto: 'Paquetes' },
+  { href: '/trabajo', texto: 'Trabajo' },
+  { href: '/estudio', texto: 'Estudio' },
+];
+---
+<header class="contenedor cabecera">
+  <a href="/" class="logo" aria-label="Esfera, inicio"><img src="/wordmark-negro.svg" alt="Esfera" width="113" height="40"></a>
+  <nav aria-label="Principal">
+    {links.map((l) => (
+      <a href={l.href} class="pastilla" aria-current={ruta.startsWith(l.href) ? 'page' : undefined}>{l.texto}</a>
+    ))}
+    <a href={sitio.formulario} class="pastilla pastilla--n">Diagnóstico gratis</a>
+  </nav>
+</header>
+<style>
+  .cabecera { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding-block: 22px; }
+  .logo img { height: 34px; width: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pastilla { text-decoration: none; background: var(--p); padding: 9px 16px; border-radius: 999px; border: var(--borde); font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+  .pastilla[aria-current='page'] { background: var(--y); }
+  .pastilla--n { background: var(--n); color: var(--p); }
+  .pastilla--n:hover { color: var(--cy); }
+</style>

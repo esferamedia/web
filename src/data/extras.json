@@ -1,0 +1,8 @@
+[
+  { "nombre": "Foto por producto", "precio": "desde $160", "nota": "$250, $200 o $160 por foto según volumen. Mínimo $2,500." },
+  { "nombre": "Foto ambientada", "precio": "$450", "nota": "5 por $1,900." },
+  { "nombre": "Enfoque Mensual", "precio": "desde $3,500", "nota": "Base $3,500 · Contenido $5,500 · Venta $8,900." },
+  { "nombre": "Campaña", "precio": "$4,500", "nota": "Anuncio en Meta por 30 días." },
+  { "nombre": "Historia de marca", "precio": "$14,900", "nota": "Video y fotos que cuentan de dónde viene tu producto." },
+  { "nombre": "Identidad", "precio": "$12,000 a $15,000", "nota": "Logo, colores y tipografía para tu marca." }
+]
