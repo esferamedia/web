@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import sitio from '../data/sitio.json';
+const actualizado = '3 de diciembre de 2026';
+const correo = 'esferafotoestudio@gmail.com';
+---
+<Base titulo="Aviso de privacidad" descripcion="Aviso de privacidad integral de Esfera, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.">
+  <article class="contenedor seccion legal">
+    <p class="mono">Última actualización: {actualizado}</p>
+    <h1 class="display h2">Aviso de privacidad</h1>
+    <p class="lead">Este aviso explica qué datos te pedimos, para qué los usamos y cómo puedes pedir que los corrijamos o borremos. Se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, publicada en el Diario Oficial de la Federación el 20 de marzo de 2025.</p>
+
+    <h2>1. Quién es responsable de tus datos</h2>
+    <p><b>Diego Ruiz González</b>, persona física con actividad empresarial, que opera con el nombre comercial <b>Esfera</b>.<br>
+    RFC: RUGD000810DA1<br>
+    Domicilio: {sitio.ciudad}, México.<br>
+    Contacto para temas de privacidad: <a href={`mailto:${correo}`}>{correo}</a> y WhatsApp <a href={`https://wa.me/${sitio.whatsapp}`}>{sitio.whatsappTexto}</a>.</p>
+
+    <h2>2. Qué datos recabamos</h2>
+    <ul>
+      <li><b>Datos de identificación y contacto:</b> tu nombre y tu número de WhatsApp.</li>
+      <li><b>Datos de tu negocio:</b> nombre comercial, giro, ciudad, número de productos, canal de venta, objetivo, rango de inversión mensual y cuándo quieres empezar.</li>
+      <li><b>Información pública de tu negocio:</b> publicaciones, reseñas e interacciones visibles en tus perfiles de Instagram, Facebook y Google, a partir de los links que tú nos das.</li>
+      <li><b>Datos de facturación,</b> solo si contratas un servicio y pides factura.</li>
+    </ul>
+    <p>No te pedimos datos personales sensibles. Si al platicar con nosotros compartes alguno, no lo guardamos.</p>
+
+    <h2>3. Para qué los usamos</h2>
+    <p><b>Finalidades necesarias</b> para atender tu solicitud y, en su caso, el servicio que contrates:</p>
+    <ul>
+      <li>Revisar tu solicitud y decidir si entra al cupo semanal del Diagnóstico Foco.</li>
+      <li>Elaborar tu diagnóstico y enviártelo por WhatsApp.</li>
+      <li>Contactarte para dar seguimiento al diagnóstico, cotizar y agendar.</li>
+      <li>Prestar los servicios que contrates, cobrarlos y facturarlos.</li>
+    </ul>
+    <p><b>Finalidades adicionales</b>, que requieren tu consentimiento y que puedes rechazar en cualquier momento sin que eso afecte tu diagnóstico ni tus servicios:</p>
+    <ul>
+      <li>Enviarte por WhatsApp avisos de promociones o nuevos paquetes de Esfera.</li>
+      <li>Usar los resultados de tu diagnóstico como ejemplo, <b>sin mencionar el nombre de tu negocio</b>, en nuestra página, redes o presentaciones.</li>
+    </ul>
+    <p>Para rechazar estas finalidades escríbenos a <a href={`mailto:${correo}`}>{correo}</a> con el asunto “Finalidades adicionales”.</p>
+
+    <h2>4. Con quién compartimos tus datos</h2>
+    <p>No vendemos ni transferimos tus datos a terceros. Para operar usamos proveedores que los guardan por cuenta nuestra y bajo sus propias medidas de seguridad: Tally (formularios), Supabase (base de datos), Cloudflare y GitHub (alojamiento de la página y de los diagnósticos) y WhatsApp (mensajería). Solo compartiríamos tus datos con una autoridad si una ley nos obliga.</p>
+
+    <h2>5. Tus derechos ARCO</h2>
+    <p>Puedes pedir en cualquier momento <b>acceder</b> a tus datos, <b>rectificarlos</b>, <b>cancelarlos</b> u <b>oponerte</b> a su uso, y también revocar tu consentimiento. Escríbenos a <a href={`mailto:${correo}`}>{correo}</a> con:</p>
+    <ul>
+      <li>Tu nombre y un medio para responderte.</li>
+      <li>Una copia de tu identificación, o la de tu representante y el documento que lo acredita.</li>
+      <li>Qué derecho quieres ejercer y sobre qué datos.</li>
+    </ul>
+    <p>Te respondemos en un máximo de 20 días hábiles y, si procede, lo aplicamos en los 15 días hábiles siguientes. Si no estás de acuerdo con la respuesta, puedes acudir a la Secretaría de Anticorrupción y Buen Gobierno, autoridad en materia de protección de datos personales.</p>
+
+    <h2>6. Cuánto tiempo los guardamos</h2>
+    <p>Si tu solicitud no se convierte en servicio, borramos tus datos a los 12 meses. Si eres cliente, los conservamos mientras dure la relación y el tiempo que exijan las leyes fiscales.</p>
+
+    <h2>7. Cookies</h2>
+    <p>Esta página no usa cookies de rastreo ni publicidad. Solo medimos visitas de forma anónima, sin identificarte.</p>
+
+    <h2>8. Cambios a este aviso</h2>
+    <p>Si cambiamos este aviso, publicaremos la versión nueva en esta misma página con su fecha de actualización.</p>
+  </article>
+</Base>
+<style>
+  .legal { max-width: 820px; padding-top: 24px; }
+  .legal h1 { margin: 12px 0 24px; }
+  .legal h2 { font-family: var(--display); font-weight: 900; font-size: 26px; letter-spacing: -.01em; margin: 44px 0 12px; }
+  .legal p, .legal li { font-size: 18px; }
+  .legal ul { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+</style>

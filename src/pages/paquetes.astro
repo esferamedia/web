@@ -4,6 +4,7 @@ import paquetes from '../data/paquetes.json';
 import extras from '../data/extras.json';
 import servicios from '../data/servicios.json';
 import sitio from '../data/sitio.json';
+import FAQ from '../components/FAQ.astro';
 const wa = (n) => `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(`Hola, me interesa el paquete ${n}.`)}`;
 const planes = [...servicios.planes, { ...servicios.suelta, id: 'campana', destacado: false }];
 ---
@@ -63,7 +64,9 @@ const planes = [...servicios.planes, { ...servicios.suelta, id: 'campana', desta
   </section>
 
   <section class="contenedor seccion">
-    <div class="aviso">
+    <h2 class="display h2" style="margin-bottom:32px">Preguntas frecuentes</h2>
+    <FAQ />
+    <div class="aviso" style="margin-top:48px">
       <p style="margin:0"><b>¿No sabes cuál te conviene?</b> Pide tu Diagnóstico Foco. Es gratis y te dice qué arreglar primero.</p>
       <a href={sitio.formulario} class="boton boton--n">Solicitar diagnóstico</a>
     </div>

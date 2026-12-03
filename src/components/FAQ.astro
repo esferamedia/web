@@ -1,0 +1,33 @@
+---
+import faq from '../data/faq.json';
+const { limite } = Astro.props;
+const lista = limite ? faq.slice(0, limite) : faq;
+---
+<div class="faq">
+  {lista.map((f, i) => (
+    <details name="faq" open={i === 0}>
+      <summary><span class="mono n">{String(i + 1).padStart(2, '0')}</span><span class="q">{f.p}</span><span class="mas" aria-hidden="true"></span></summary>
+      <div class="r"><p>{f.r}</p></div>
+    </details>
+  ))}
+</div>
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: lista.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) })} />
+<style>
+  .faq { border-top: var(--borde); }
+  details { border-bottom: var(--borde); }
+  summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px 1fr 32px; gap: 12px; align-items: center; padding: 22px 0; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  .q { font-family: var(--display); font-weight: 900; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.1; letter-spacing: -.01em; }
+  .n { font-size: 13px; }
+  .mas { width: 32px; height: 32px; border-radius: 50%; border: var(--borde); position: relative; transition: transform .3s cubic-bezier(.3,1.5,.5,1), background .2s; }
+  .mas::before, .mas::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 3px; background: currentColor; translate: -50% -50%; }
+  .mas::after { rotate: 90deg; transition: rotate .3s; }
+  details[open] .mas { background: var(--n); color: var(--p); transform: rotate(180deg); }
+  details[open] .mas::after { rotate: 0deg; }
+  summary:hover .q { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .r { overflow: hidden; }
+  .r p { margin: 0 0 24px 56px; max-width: 720px; font-size: 18px; }
+  details[open] .r { animation: abre .35s ease; }
+  @keyframes abre { from { opacity: 0; transform: translateY(-8px); } }
+  @media (max-width: 560px) { .r p { margin-left: 0; } summary { grid-template-columns: 34px 1fr 32px; } }
+</style>

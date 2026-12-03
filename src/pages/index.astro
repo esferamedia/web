@@ -9,6 +9,7 @@ import Fases from '../components/Fases.astro';
 import CRT from '../components/CRT.astro';
 import EsferaSemitono from '../components/EsferaSemitono.astro';
 import Lente from '../components/Lente.astro';
+import FAQ from '../components/FAQ.astro';
 import sitio from '../data/sitio.json';
 import trabajo from '../data/trabajo.json';
 const destacados = trabajo.slice(0, 3);
@@ -96,6 +97,12 @@ const palabras = ['Tu', 'negocio,', 'en', 'foco.'];
       </div>
       <CRT src="/video/enfoca.mp4" poster="/video/enfoca.jpg" label="Animación del método Esfera" />
     </div>
+  </section>
+
+  <section class="contenedor seccion">
+    <p class="mono" style="margin:0 0 12px">Antes de escribirnos</p>
+    <h2 class="display h2" style="margin-bottom:32px">Preguntas frecuentes</h2>
+    <FAQ />
   </section>
 
   <Marquee items={['Tu producto, tal como es', 'Tu negocio, en foco']} fondo="var(--m)" color="var(--p)" velocidad={30} invertir />
