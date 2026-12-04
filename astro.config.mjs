@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://esferamedia.mx',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (p) => !p.includes('/panel') })],
   build: { inlineStylesheets: 'always' },
   compressHTML: true,
 });

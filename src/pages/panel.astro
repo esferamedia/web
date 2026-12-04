@@ -1,0 +1,285 @@
+---
+// Panel privado de Esfera: solicitudes del Diagnóstico Foco y seguimiento de clientes.
+// Los datos viven en Supabase y solo los ve el correo administrador (RLS en la base).
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+---
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · Esfera</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0A0A0A">
+</head>
+<body class="panel">
+  <header class="barra">
+    <a href="/" aria-label="Ir al sitio"><Logo alto={22} color="#F4F2EC" animar={false} /></a>
+    <span class="mono tag">Panel</span>
+    <button id="salir" class="mini" hidden>Salir</button>
+  </header>
+
+  <main class="contenedor">
+    <section id="v-login" class="login" hidden>
+      <h1 class="display">Entrar al panel</h1>
+      <p>Te mandamos un link a tu correo. Ábrelo en este mismo teléfono o compu.</p>
+      <form id="f-login">
+        <label for="email" class="mono">Correo</label>
+        <input id="email" type="email" required autocomplete="email" value="esferafotoestudio@gmail.com">
+        <button class="boton boton--n" type="submit">Mandar link</button>
+      </form>
+      <p id="login-msg" class="mono msg" role="status"></p>
+    </section>
+
+    <section id="v-app" hidden>
+      <div class="resumen" id="resumen"></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-vista="solicitudes">Solicitudes</button>
+        <button role="tab" aria-selected="false" data-vista="seguimiento">Seguimiento</button>
+      </div>
+      <div id="filtros" class="filtros"></div>
+      <div id="lista" class="lista" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <template id="t-sol">
+    <article class="card">
+      <div class="card__top">
+        <div><h2 class="display" data-f="negocio"></h2><p class="mono sub" data-f="meta"></p></div>
+        <span class="punt" data-f="puntaje"></span>
+      </div>
+      <dl class="datos" data-f="datos"></dl>
+      <div class="links" data-f="links"></div>
+      <div class="acciones">
+        <label class="mono">Estado <select data-f="estado"></select></label>
+        <button class="mini" data-a="convertir">Pasar a seguimiento</button>
+      </div>
+      <div class="wa" data-f="wa"></div>
+      <textarea data-f="notas" rows="2" placeholder="Notas"></textarea>
+    </article>
+  </template>
+
+  <template id="t-op">
+    <article class="card">
+      <div class="card__top">
+        <div><h2 class="display" data-f="nombre"></h2><p class="mono sub" data-f="meta"></p></div>
+        <span class="punt" data-f="fecha"></span>
+      </div>
+      <div class="grid2">
+        <label class="mono">Etapa <select data-f="etapa"></select></label>
+        <label class="mono">Fecha <input type="date" data-f="fecha_siguiente"></label>
+        <label class="mono">Paquete <input data-f="paquete" placeholder="Sesión Foco, Contenido…"></label>
+        <label class="mono">Monto MXN <input type="number" inputmode="numeric" data-f="monto_mxn"></label>
+      </div>
+      <label class="mono">Siguiente paso <input data-f="siguiente_paso"></label>
+      <div class="wa" data-f="wa"></div>
+    </article>
+  </template>
+
+  <style is:global>
+    [hidden] { display: none !important; }
+    body.panel { background: var(--p); }
+    .barra { position: sticky; top: 0; z-index: 5; background: var(--n); color: var(--p); display: flex; align-items: center; gap: 12px; padding: 12px clamp(16px, 4vw, 40px); }
+    .barra a { color: var(--p); display: inline-flex; }
+    .tag { color: var(--cy); font-size: 12px; }
+    #salir { margin-left: auto; }
+    main { padding-block: 24px 80px; }
+    .login { max-width: 420px; margin: 8vh auto; display: flex; flex-direction: column; gap: 12px; }
+    .login h1 { font-size: 44px; margin: 0; }
+    .login form { display: flex; flex-direction: column; gap: 10px; }
+    input, select, textarea { font: 16px var(--texto); padding: 10px 12px; border: 2px solid var(--n); border-radius: 10px; background: #fff; width: 100%; min-height: 44px; }
+    label.mono { display: flex; flex-direction: column; gap: 4px; font-size: 11px; }
+    .msg { min-height: 1.5em; }
+    .mini { font: 600 14px var(--texto); border: 2px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+    .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .kpi { background: #fff; border: var(--borde); border-radius: 12px; padding: 12px 14px; }
+    .kpi b { display: block; font-family: var(--display); font-size: 30px; line-height: 1; }
+    .kpi span { font: 11px var(--mono); text-transform: uppercase; }
+    .kpi--cy { background: var(--cy); }
+    .tabs { display: inline-flex; gap: 6px; padding: 6px; background: #fff; border: var(--borde); border-radius: 999px; margin-bottom: 12px; }
+    .tabs button { font: 600 15px var(--texto); border: 0; border-radius: 999px; padding: 10px 16px; background: transparent; cursor: pointer; min-height: 44px; }
+    .tabs button[aria-selected='true'] { background: var(--n); color: var(--p); }
+    .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chip { font: 600 13px var(--texto); border: 2px solid var(--n); border-radius: 999px; padding: 6px 12px; background: #fff; cursor: pointer; min-height: 36px; }
+    .chip[aria-pressed='true'] { background: var(--n); color: var(--p); }
+    .lista { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+    .card { background: #fff; border: var(--borde); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .card__top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .card h2 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
+    .sub { margin: 4px 0 0; font-size: 11px; color: #6E6C66; }
+    .punt { font-family: var(--display); font-size: 22px; min-width: 52px; text-align: center; padding: 6px 8px; border-radius: 10px; border: var(--borde); }
+    .punt.alto { background: var(--cy); } .punt.medio { background: var(--y); } .punt.bajo { background: var(--p); }
+    .datos { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 14px; }
+    .datos dt { font: 10px var(--mono); text-transform: uppercase; color: #6E6C66; }
+    .datos dd { margin: 0; }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .links a { font: 600 13px var(--mono); }
+    .acciones { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .acciones label { flex: 1 1 160px; }
+    .wa { display: flex; gap: 8px; flex-wrap: wrap; }
+    .wa a { text-decoration: none; background: #25D366; color: var(--n); border: 2px solid var(--n); border-radius: 999px; padding: 8px 12px; font: 600 13px var(--texto); min-height: 40px; display: inline-flex; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .vacio { padding: 40px 0; text-align: center; color: #6E6C66; }
+    .guardado { outline: 3px solid var(--cy); transition: outline-color 1s; }
+  </style>
+
+  <script>
+    import { createClient } from '@supabase/supabase-js';
+    const sb = createClient('https://rvmhyddtmiuogqtzeuce.supabase.co', 'sb_publishable_agRwKi5exdyhLFP3aYkZig_HPZQaDT8');
+    const $ = (s: string, el: ParentNode = document) => el.querySelector(s) as HTMLElement;
+    const ESTADOS: Record<string, string> = { nueva: 'Nueva', aprobada: 'Aprobada', en_espera: 'En espera', guia_enviada: 'Guía', rechazada: 'Rechazada', convertida: 'Convertida' };
+    const ETAPAS: Record<string, string> = { prospecto: 'Prospecto', diagnostico_enviado: 'Diagnóstico enviado', llamada: 'Llamada', propuesta: 'Propuesta', cliente: 'Cliente', pausado: 'Pausado', descartado: 'Descartado' };
+    const BONITO: Record<string, string> = { comida: 'Comida', bebidas: 'Bebidas', cosmetica: 'Cosmética', moda: 'Moda', joyeria: 'Joyería', salud: 'Salud', servicios: 'Servicios', otro: 'Otro',
+      '1-2': '1 a 2', '3-9': '3 a 9', '10-50': '10 a 50', '50+': 'Más de 50', tienda_en_linea: 'Tienda en línea', whatsapp: 'WhatsApp', local: 'Local', marketplace: 'Marketplace', ninguno: 'Aún no vende',
+      menos_1000: '< $1,000', '1000_3000': '$1k a $3k', '3000_8000': '$3k a $8k', mas_8000: '> $8,000', este_mes: 'Este mes', '1_3_meses': '1 a 3 meses', explorando: 'Explorando',
+      vender: 'Vender más', lanzar: 'Lanzar', imagen: 'Renovar imagen', contenido: 'Contenido constante' };
+    let vista = 'solicitudes', filtro = 'aprobada';
+
+    const tel = (w?: string) => (w || '').replace(/\D/g, '');
+    const wa = (num: string, texto: string, etiqueta: string) => {
+      const a = document.createElement('a');
+      a.href = `https://wa.me/${tel(num)}?text=${encodeURIComponent(texto)}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = etiqueta; return a;
+    };
+    const opciones = (sel: HTMLSelectElement, mapa: Record<string, string>, actual: string) => {
+      for (const [v, t] of Object.entries(mapa)) { const o = document.createElement('option'); o.value = v; o.textContent = t; o.selected = v === actual; sel.append(o); }
+    };
+    const marca = (el: HTMLElement) => { el.classList.add('guardado'); setTimeout(() => el.classList.remove('guardado'), 900); };
+
+    async function guardar(tabla: string, id: number, cambios: Record<string, unknown>, el: HTMLElement) {
+      const { error } = await sb.from(tabla).update(cambios).eq('id', id);
+      if (error) alert('No se guardó: ' + error.message); else { marca(el); cargarResumen(); }
+    }
+
+    let turnoR = 0;
+    async function cargarResumen() {
+      const mio = ++turnoR;
+      const [{ data: sol }, { data: cupo }, { data: mrr }] = await Promise.all([
+        sb.from('solicitudes').select('estado'),
+        sb.from('cupo_semana').select('*').maybeSingle(),
+        sb.from('mrr').select('*').maybeSingle(),
+      ]);
+      if (mio !== turnoR) return;
+      const cuenta = (e: string) => (sol || []).filter((s: any) => s.estado === e).length;
+      const r = $('#resumen'); r.replaceChildren();
+      const kpi = (n: string | number, t: string, cls = '') => { const d = document.createElement('div'); d.className = 'kpi ' + cls; const b = document.createElement('b'); b.textContent = String(n); const s = document.createElement('span'); s.textContent = t; d.append(b, s); r.append(d); };
+      kpi(`${cupo?.usados ?? 0}/${cupo?.cupo ?? 5}`, 'Cupo semana', 'kpi--cy');
+      kpi(cuenta('aprobada'), 'Por diagnosticar');
+      kpi(cuenta('en_espera'), 'En espera');
+      kpi(cuenta('guia_enviada'), 'Guía');
+      kpi('$' + Number(mrr?.mrr_mxn || 0).toLocaleString('es-MX'), 'MRR');
+    }
+
+    function pintarFiltros() {
+      const f = $('#filtros'); f.replaceChildren();
+      if (vista !== 'solicitudes') return;
+      for (const [v, t] of Object.entries({ aprobada: 'Por diagnosticar', en_espera: 'En espera', nueva: 'Nuevas', guia_enviada: 'Guía', convertida: 'Convertidas', todas: 'Todas' })) {
+        const b = document.createElement('button'); b.className = 'chip'; b.textContent = t; b.setAttribute('aria-pressed', String(filtro === v));
+        b.onclick = () => { filtro = v; pintarFiltros(); cargarLista(); }; f.append(b);
+      }
+    }
+
+    let turno = 0;
+    async function cargarLista() {
+      const mio = ++turno;
+      const lista = $('#lista'); lista.replaceChildren();
+      if (vista === 'solicitudes') {
+        let q = sb.from('solicitudes').select('*').order('recibida', { ascending: false }).limit(200);
+        if (filtro !== 'todas') q = q.eq('estado', filtro);
+        const { data, error } = await q;
+        if (mio !== turno) return;
+        if (error) { lista.textContent = error.message; return; }
+        if (!data?.length) { const p = document.createElement('p'); p.className = 'vacio'; p.textContent = 'Nada por aquí.'; lista.append(p); return; }
+        for (const s of data) lista.append(tarjetaSol(s));
+      } else {
+        const { data, error } = await sb.from('oportunidades').select('*, clientes(nombre, whatsapp, instagram)').order('fecha_siguiente', { ascending: true, nullsFirst: false });
+        if (mio !== turno) return;
+        if (error) { lista.textContent = error.message; return; }
+        if (!data?.length) { const p = document.createElement('p'); p.className = 'vacio'; p.textContent = 'Sin seguimientos todavía.'; lista.append(p); return; }
+        for (const o of data) lista.append(tarjetaOp(o));
+      }
+    }
+
+    function tarjetaSol(s: any) {
+      const n = (document.getElementById('t-sol') as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
+      const card = n.querySelector('.card') as HTMLElement;
+      $('[data-f=negocio]', n).textContent = s.negocio;
+      $('[data-f=meta]', n).textContent = `${new Date(s.recibida).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })} · ${s.origen || 'formulario'}`;
+      const p = $('[data-f=puntaje]', n); p.textContent = String(s.puntaje ?? '–'); p.classList.add(s.puntaje >= 9 ? 'alto' : s.puntaje >= 7 ? 'medio' : 'bajo'); p.title = 'Puntaje de 0 a 11';
+      const dl = $('[data-f=datos]', n);
+      for (const [k, v] of [['Giro', s.giro], ['Ciudad', s.ciudad], ['Productos', s.productos], ['Vende por', s.canal_venta], ['Inversión', s.presupuesto], ['Cuándo', s.cuando], ['Objetivo', s.objetivo]]) {
+        if (!v) continue; const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = BONITO[String(v)] ?? String(v); const w = document.createElement('div'); w.append(dt, dd); dl.append(w);
+      }
+      const links = $('[data-f=links]', n);
+      for (const [t, u] of [['Instagram', s.instagram], ['Facebook', s.facebook]]) {
+        if (!u || !/^https?:\/\//i.test(u)) continue; const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t + ' ↗'; links.append(a);
+      }
+      const sel = $('[data-f=estado]', n) as HTMLSelectElement; opciones(sel, ESTADOS, s.estado);
+      sel.onchange = () => guardar('solicitudes', s.id, { estado: sel.value }, card);
+      const notas = $('[data-f=notas]', n) as HTMLTextAreaElement; notas.value = s.notas || '';
+      notas.onblur = () => { if (notas.value !== (s.notas || '')) { s.notas = notas.value; guardar('solicitudes', s.id, { notas: notas.value }, card); } };
+      const nombre = (s.notas || '').match(/Contacto:\s*(.+)/)?.[1]?.trim() || '';
+      const hola = nombre ? `Hola ${nombre}` : 'Hola';
+      const caja = $('[data-f=wa]', n);
+      if (s.whatsapp) {
+        caja.append(
+          wa(s.whatsapp, `${hola}, soy Diego de Esfera. Recibimos tu solicitud para ${s.negocio}. Tu negocio entró al cupo de esta semana: en menos de 48 horas te mando tu Diagnóstico Foco por aquí.`, 'Entró al cupo'),
+          wa(s.whatsapp, `${hola}, soy Diego de Esfera. Gracias por tu solicitud para ${s.negocio}. Esta semana se llenó el cupo de diagnósticos; te aparto lugar para la próxima y te aviso.`, 'Lista de espera'),
+          wa(s.whatsapp, `${hola}, soy Diego de Esfera. Gracias por tu solicitud. Te comparto nuestra guía con los errores más comunes en fotos de producto, para que empieces hoy:`, 'Mandar guía'),
+        );
+      }
+      ($('[data-a=convertir]', n) as HTMLButtonElement).onclick = async () => {
+        const { error } = await sb.rpc('convertir_solicitud', { sid: s.id });
+        if (error) return alert(error.message);
+        await sb.from('solicitudes').update({ estado: 'convertida' }).eq('id', s.id);
+        cargarResumen(); cargarLista();
+      };
+      return n;
+    }
+
+    function tarjetaOp(o: any) {
+      const n = (document.getElementById('t-op') as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
+      const card = n.querySelector('.card') as HTMLElement;
+      const c = o.clientes || {};
+      $('[data-f=nombre]', n).textContent = c.nombre || 'Cliente';
+      $('[data-f=meta]', n).textContent = ETAPAS[o.etapa] || o.etapa;
+      const hoy = new Date().toISOString().slice(0, 10);
+      const f = $('[data-f=fecha]', n); f.textContent = o.fecha_siguiente ? (o.fecha_siguiente <= hoy ? 'Hoy' : o.fecha_siguiente.slice(5)) : '—';
+      f.classList.add(o.fecha_siguiente && o.fecha_siguiente <= hoy ? 'alto' : 'bajo');
+      const sel = $('[data-f=etapa]', n) as HTMLSelectElement; opciones(sel, ETAPAS, o.etapa);
+      sel.onchange = () => guardar('oportunidades', o.id, { etapa: sel.value, actualizado: new Date().toISOString() }, card);
+      for (const k of ['fecha_siguiente', 'paquete', 'monto_mxn', 'siguiente_paso']) {
+        const i = $(`[data-f=${k}]`, n) as HTMLInputElement; i.value = o[k] ?? '';
+        i.onchange = () => guardar('oportunidades', o.id, { [k]: i.value === '' ? null : i.value, actualizado: new Date().toISOString() }, card);
+      }
+      if (c.whatsapp) $('[data-f=wa]', n).append(wa(c.whatsapp, `Hola, soy Diego de Esfera. ¿Cómo vas? ${o.siguiente_paso ? 'Te escribo por: ' + o.siguiente_paso : ''}`.trim(), 'Escribir por WhatsApp'));
+      return n;
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.tabs button').forEach((b) => b.onclick = () => {
+      vista = b.dataset.vista!; document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      pintarFiltros(); cargarLista();
+    });
+
+    $('#f-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = ($('#email') as HTMLInputElement).value.trim();
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/panel/', shouldCreateUser: true } });
+      $('#login-msg').textContent = error ? 'Error: ' + error.message : 'Listo. Revisa tu correo y abre el link.';
+    });
+    $('#salir').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+    async function iniciar() {
+      const { data: { session } } = await sb.auth.getSession();
+      $('#v-login').hidden = !!session; $('#v-app').hidden = !session; $('#salir').hidden = !session;
+      if (!session) return;
+      const { data: ok } = await sb.rpc('es_admin');
+      if (!ok) { $('#v-app').replaceChildren(Object.assign(document.createElement('p'), { className: 'vacio', textContent: 'Este correo no tiene acceso al panel.' })); return; }
+      cargarResumen(); pintarFiltros(); cargarLista();
+    }
+    let listo = false;
+    sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') location.reload(); if ((ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION') && !listo) { listo = true; iniciar(); } });
+  </script>
+</body>
+</html>

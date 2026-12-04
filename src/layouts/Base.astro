@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import sitio from '../data/sitio.json';
 const { titulo, descripcion = sitio.descripcion } = Astro.props;
-const tituloFinal = titulo ? `${titulo} · Esfera` : `Esfera · ${sitio.promesa}`;
+const tituloFinal = titulo ? `${titulo} · Esfera, fotografía de producto en Chetumal` : 'Esfera · Fotografía de producto en Chetumal, Q. Roo';
 const url = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/og.png', Astro.site);
 ---
@@ -31,7 +31,7 @@ const og = new URL('/og.png', Astro.site);
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Esfera',
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Esfera', alternateName: 'Esfera Media', priceRange: '$490 - $14,900 MXN', areaServed: ['Chetumal', 'Bacalar', 'Quintana Roo'], image: 'https://esferamedia.mx/og.png',
     description: sitio.descripcion, url: 'https://esferamedia.mx', telephone: '+52 983 110 9481',
     address: { '@type': 'PostalAddress', addressLocality: 'Chetumal', addressRegion: 'Quintana Roo', addressCountry: 'MX' },
     sameAs: [`https://instagram.com/${sitio.instagram}`]
