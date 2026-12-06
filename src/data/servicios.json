@@ -1,14 +1,71 @@
 {
   "intro": "Redes y anuncios para consultorios, clínicas y negocios de servicios en Chetumal.",
-  "condiciones": "Pago por adelantado · mínimo 3 meses. Contenido de salud apegado a lineamientos COFEPRIS.",
+  "condiciones": "Pago mes a mes · mínimo 3 meses. Contenido de salud apegado a lineamientos COFEPRIS.",
   "planes": [
-    { "id": "base", "nombre": "Base", "precio": "$3,500", "unidad": "al mes", "lema": "Para estar presente con constancia.", "destacado": false,
-      "incluye": ["8 publicaciones al mes con diseño de marca", "Usamos las fotos que tú nos compartes", "Textos, hashtags y programación en Instagram y Facebook", "Reporte mensual de alcance y mensajes"], "no": "Sin sesión de fotos, video ni anuncios" },
-    { "id": "contenido", "nombre": "Contenido", "precio": "$5,500", "unidad": "al mes", "lema": "Para que tu negocio se vea como trabaja.", "destacado": true,
-      "incluye": ["12 publicaciones al mes con diseño de marca", "Sesión de fotos en tu local cada 3 meses", "2 reels animados al mes", "Historias destacadas: servicios, equipo, ubicación", "Textos, programación y reporte"], "no": "Sin anuncios" },
-    { "id": "venta", "nombre": "Venta", "precio": "$8,900", "unidad": "al mes", "lema": "Para llenar tu agenda con clientes nuevos.", "destacado": false,
-      "incluye": ["Todo lo del plan Contenido", "16 publicaciones y 4 reels al mes", "Sesión de fotos mensual", "Campaña en Meta Ads dirigida a Chetumal", "Botón de WhatsApp y mensaje de bienvenida automático"], "no": "El presupuesto de anuncios se paga aparte, directo a Meta" }
+    {
+      "id": "base",
+      "nombre": "Base",
+      "precio": "$3,500",
+      "unidad": "al mes",
+      "lema": "Para estar presente con constancia.",
+      "destacado": false,
+      "incluye": [
+        "Plática inicial",
+        "8 publicaciones al mes",
+        "6 artes estáticos · 2 carruseles",
+        "Google Maps completo",
+        "Reporte mensual"
+      ],
+      "no": "Con tus fotos y videos. Sin sesión, reels ni anuncios"
+    },
+    {
+      "id": "contenido",
+      "nombre": "Contenido",
+      "precio": "$5,500",
+      "unidad": "al mes",
+      "lema": "Para que tu negocio se vea como trabaja.",
+      "destacado": true,
+      "incluye": [
+        "Plática inicial",
+        "12 publicaciones al mes",
+        "2 reels animados · 7 artes estáticos · 3 carruseles",
+        "1 sesión de fotos cada 3 meses",
+        "Google Maps completo",
+        "WhatsApp nuevo o mejorado",
+        "Reporte mensual"
+      ],
+      "no": "Sin anuncios"
+    },
+    {
+      "id": "venta",
+      "nombre": "Venta",
+      "precio": "$8,900",
+      "unidad": "al mes",
+      "lema": "Para llenar tu agenda con clientes nuevos.",
+      "destacado": false,
+      "incluye": [
+        "Todo lo de Contenido",
+        "16 publicaciones al mes",
+        "4 reels · 9 artes estáticos · 3 carruseles",
+        "1 sesión de fotos al mes",
+        "Campaña en Meta dirigida a Chetumal",
+        "WhatsApp con bienvenida automática"
+      ],
+      "no": "El presupuesto de anuncios se paga aparte, directo a Meta"
+    }
   ],
-  "suelta": { "nombre": "Campaña", "precio": "$4,500", "unidad": "30 días", "lema": "Solo anuncios: clientes nuevos sin manejar tus redes.",
-    "incluye": ["2 videos verticales de 15 s para anuncio", "Campaña en Meta Ads por 30 días, dirigida a Chetumal", "Botón directo a tu WhatsApp", "Reporte al cierre"], "no": "Presupuesto de anuncios aparte, directo a Meta. Sugerido desde $3,000" }
+  "suelta": {
+    "nombre": "Campaña",
+    "precio": "$4,500",
+    "unidad": "30 días",
+    "lema": "Solo anuncios: clientes nuevos sin manejar tus redes.",
+    "incluye": [
+      "Plática inicial",
+      "2 videos verticales de 15 s",
+      "Campaña en Meta de 30 días",
+      "Botón directo a tu WhatsApp",
+      "Reporte al cierre"
+    ],
+    "no": "Presupuesto de anuncios aparte, directo a Meta. Sugerido desde $3,000"
+  }
 }
