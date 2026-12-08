@@ -3,7 +3,7 @@ import paquetes from '../data/paquetes.json';
 import servicios from '../data/servicios.json';
 import sitio from '../data/sitio.json';
 import Icono from './Icono.astro';
-const ico = { prueba: 'fidelidad', 'sesion-foco': 'sesion', menu: 'catalogo', 'tienda-lista': 'tienda', base: 'mensual', contenido: 'mensual', venta: 'mensual', campana: 'diagnostico' };
+const ico = { prueba: 'fidelidad', 'catalogo-10': 'catalogo', 'catalogo-25': 'sesion', 'catalogo-50': 'catalogo', 'catalogo-mensual': 'mensual', 'sesion-foco': 'sesion', menu: 'catalogo', 'tienda-lista': 'tienda', base: 'mensual', contenido: 'mensual', venta: 'mensual', campana: 'diagnostico' };
 const giros = ['-1.2deg', '0.8deg', '-0.6deg', '1deg'];
 const wa = (n) => `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(`Hola, me interesa el paquete ${n}.`)}`;
 const planes = [...servicios.planes, { ...servicios.suelta, id: 'campana', destacado: false }];
