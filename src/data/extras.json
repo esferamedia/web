@@ -1,8 +1,6 @@
 [
-  { "nombre": "Foto en escena o en uso", "precio": "+$90", "nota": "Por producto, sobre cualquier paquete." },
-  { "nombre": "Video corto de 10 s", "precio": "+$150", "nota": "Por producto." },
-  { "nombre": "Menú que vende", "precio": "$6,900", "nota": "Fotos de platillos y diseño del menú para mesa, redes y apps de entrega." },
-  { "nombre": "Tienda Lista", "precio": "$9,900", "nota": "Tienda en línea armada y con productos cargados. $14,900 con fotos." },
+  { "nombre": "Foto por producto", "precio": "desde $160", "nota": "$250, $200 o $160 por foto según volumen. Mínimo $2,500." },
+  { "nombre": "Foto ambientada", "precio": "$450", "nota": "5 por $1,900." },
   { "nombre": "Historia de marca", "precio": "$14,900", "nota": "Video y fotos que cuentan de dónde viene tu producto." },
   { "nombre": "Identidad", "precio": "$12,000 a $15,000", "nota": "Logo, colores y tipografía para tu marca." }
 ]

@@ -1,46 +1,11 @@
 [
- {
-  "p": "¿El Diagnóstico Foco tiene costo?",
-  "r": "No. Hacemos 5 por semana. Llenas el formulario y, si tu negocio entra al cupo, te mandamos tu Índice Foco por WhatsApp. Si no entra, te llega una guía gratis con los errores más comunes en fotos de producto."
- },
- {
-  "p": "¿Cómo se paga?",
-  "r": "Transferencia o depósito. En sesiones y proyectos pagas 50% para apartar la fecha y 50% al entregar. Los planes mensuales se pagan mes a mes, con un mínimo de 3 meses."
- },
- {
-  "p": "¿En cuánto tiempo entregan?",
-  "r": "Las fotos de una sesión de producto se entregan en 72 horas. Proyectos más grandes, como una tienda en línea o una identidad, se calendarizan al cotizar."
- },
- {
-  "p": "¿Qué es \"un producto\" en los paquetes?",
-  "r": "Cada producto lleva 4 fotos: la principal en fondo blanco, que cumple los requisitos de Mercado Libre, y 3 de ángulo o detalle. Si quieres foto en escena o video, se agrega por producto."
- },
- {
-  "p": "¿Trabajan fuera de Chetumal?",
-  "r": "Sí. En Chetumal y Bacalar vamos a tu local. Si estás en otra ciudad, nos mandas tu producto por paquetería, lo fotografiamos en estudio y te lo regresamos. El envío corre por tu cuenta."
- },
- {
-  "p": "¿Puedo usar las fotos donde quiera?",
-  "r": "Sí: tienda en línea, redes, catálogo, anuncios e impresos. Esfera puede mostrarlas en su portafolio, salvo que nos pidas lo contrario."
- },
- {
-  "p": "¿Cuántas correcciones incluye?",
-  "r": "Una ronda de ajustes de retoque y color por entrega. Si necesitas otra toma, la cotizamos aparte."
- },
- {
-  "p": "¿Qué pasa si una foto no sirve para mi tienda?",
-  "r": "Si una foto no cumple los requisitos de Mercado Libre o de tu tienda, la rehacemos sin costo."
- },
- {
-  "p": "¿Usan inteligencia artificial?",
-  "r": "Sí, para limpiar el fondo, la luz y hacer variantes. El producto nunca se inventa ni se cambia: lo que ves en la foto es lo que le llega a tu cliente."
- },
- {
-  "p": "¿Hacen factura?",
-  "r": "Sí. Pídela al cotizar para incluirla desde el inicio."
- },
- {
-  "p": "Tengo un consultorio. ¿Pueden manejar mis redes?",
-  "r": "Sí, con los planes Base, Contenido o Venta. El contenido de salud se hace apegado a los lineamientos de COFEPRIS y el presupuesto de anuncios se paga aparte, directo a Meta."
- }
+  { "p": "¿El Diagnóstico Foco tiene costo?", "r": "No. Hacemos 5 por semana. Llenas el formulario y, si tu negocio entra al cupo, te mandamos tu Índice Foco por WhatsApp. Si no entra, te llega una guía gratis con los errores más comunes en fotos de producto." },
+  { "p": "¿Cómo se paga?", "r": "Transferencia o depósito. En sesiones y proyectos pagas 50% para apartar la fecha y 50% al entregar. Los planes mensuales se pagan mes a mes, con un mínimo de 3 meses." },
+  { "p": "¿En cuánto tiempo entregan?", "r": "Las fotos de una sesión de producto se entregan en 72 horas. Proyectos más grandes, como una tienda en línea o una identidad, se calendarizan al cotizar." },
+  { "p": "¿Cuántas fotos incluye una sesión?", "r": "Antes de la sesión armamos contigo la lista de tomas: producto en fondo blanco, detalle y escena. Así sabes exactamente qué recibes y no pagas por fotos que no vas a usar." },
+  { "p": "¿Trabajan fuera de Chetumal?", "r": "Sí. En Chetumal y Bacalar vamos a tu local. Si estás en otra ciudad, nos mandas tu producto por paquetería, lo fotografiamos en estudio y te lo regresamos. El envío corre por tu cuenta." },
+  { "p": "¿Puedo usar las fotos donde quiera?", "r": "Sí: tienda en línea, redes, catálogo, anuncios e impresos. Esfera puede mostrarlas en su portafolio, salvo que nos pidas lo contrario." },
+  { "p": "¿Cuántas correcciones incluye?", "r": "Una ronda de ajustes de retoque y color por entrega. Si necesitas otra toma, la cotizamos aparte." },
+  { "p": "¿Hacen factura?", "r": "Sí. Pídela al cotizar para incluirla desde el inicio." },
+  { "p": "Tengo un consultorio. ¿Pueden manejar mis redes?", "r": "Sí, con los planes Base, Contenido o Venta. El contenido de salud se hace apegado a los lineamientos de COFEPRIS y el presupuesto de anuncios se paga aparte, directo a Meta." }
 ]
